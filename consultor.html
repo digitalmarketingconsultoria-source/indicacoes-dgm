@@ -388,6 +388,7 @@ function abrirParceiro(codigo, aviso) {
   var link = '';
   if (codigo) { var base = CAPTURA || S.d.regras.url_captura || ''; link = base + (base.indexOf('?') >= 0 ? '&' : '?') + 'p=' + codigo + '&utm_source=parceiro&utm_medium=whatsapp&utm_campaign=indicacoes'; }
   gaveta('<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">' + (codigo ? esc(p.nome) + ' · ' + esc(codigo) : 'Novo parceiro') + '</h2><button class="btnp" onclick="fecharGaveta()">Fechar</button></div>' +
+    (String(S.d.regras.captacao_aberta).toUpperCase() !== 'SIM' ? '<div class="ctx">A captação está fechada: só parceiros do tipo "Teste" conseguem enviar cadastros pelo link e entrar no portal. Para testar, escolha "Teste" no campo Tipo e salve.</div>' : '') +
     '<div class="grid2">' + campo('pNome', 'Nome', p.nome) + campo('pUsuario', 'Usuário de acesso', p.usuario) + campo('pEmpresa', 'Empresa', p.empresa) +
     '<div><label for="pTipo">Tipo</label><select id="pTipo">' + tipos + '</select></div>' + campo('pEmail', 'E-mail', p.email) + campo('pZap', 'WhatsApp', p.whatsapp, 'tel') +
     campo('pPix', 'Chave Pix', p.chave_pix) + '<div><label for="pDoc">Documento</label><select id="pDoc">' + docs + '</select></div>' +
