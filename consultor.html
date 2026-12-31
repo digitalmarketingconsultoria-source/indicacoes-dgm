@@ -161,7 +161,7 @@ tr.clic{cursor:pointer} tr.clic:hover td{background:rgba(22,64,111,.6)}
   </section>
 
   <section data-s="parceiros" class="hidden">
-   <div class="ctx">Cadastro dos parceiros. Cada parceiro recebe código, usuário e uma senha inicial de 6 números, que ele troca no primeiro acesso. A chave Pix e os documentos ficam só aqui, fora do portal.</div>
+   <div class="ctx">Cadastro dos parceiros. Cada parceiro recebe código, usuário (o primeiro nome, se você deixar em branco) e a senha inicial padrão definida em Configurações, que ele troca no primeiro acesso. A chave Pix e os documentos ficam só aqui, fora do portal.</div>
    <button class="btn" id="novoParc">Novo parceiro</button>
    <div class="card" style="overflow-x:auto"><table><thead><tr><th>Código</th><th>Nome</th><th>Tipo</th><th>Usuário</th><th>Situação</th><th>Senha inicial</th></tr></thead><tbody id="tbParc"></tbody></table></div>
   </section>
@@ -324,7 +324,7 @@ function desenhar() {
     ['teto_geral', 'Teto geral por mês (R$)'], ['teto_parceiro', 'Teto por parceiro (R$)'], ['minimo_pagamento', 'Mínimo para pagar (R$)'], ['dia_pagamento', 'Dia do pagamento'],
     ['janela_duplicidade', 'Janela de duplicidade (dias)'], ['dias_cookie', 'Código guardado no navegador (dias)'], ['whatsapp_dgm', 'WhatsApp da DGM (55 + DDD + número)'], ['link_agenda', 'Link da agenda para a call'],
     ['email_consultor', 'E-mail dos avisos (vazio = Gmail da DGM)'], ['aviso_acesso_parceiro', 'Aviso de acesso do parceiro (cada ou resumo)'], ['faixa_qualificada', 'Faixas de fundo de funil (separe com |)'],
-    ['url_captura', 'Endereço da página de captura'], ['url_portal', 'Endereço do portal do parceiro'], ['avisos_parceiros', 'Liberar avisos aos parceiros (SIM ou NAO)'], ['captacao_aberta', 'Captação aberta (SIM ou NAO)'],
+    ['senha_padrao_parceiro', 'Senha inicial padrão dos parceiros (vazio = aleatória)'], ['dias_senha_inicial', 'Dias que a senha inicial vale'], ['url_captura', 'Endereço da página de captura'], ['url_portal', 'Endereço do portal do parceiro'], ['avisos_parceiros', 'Liberar avisos aos parceiros (SIM ou NAO)'], ['captacao_aberta', 'Captação aberta (SIM ou NAO)'],
     ['consentimento_versao', 'Versão do texto de consentimento'], ['consentimento_texto', 'Texto de consentimento'], ['dias_guardar_perdido', 'Dias para guardar lead perdido']];
   $('regras').innerHTML = campos.map(function (c) { var v = g[c[0]] == null ? '' : g[c[0]]; return '<div' + (c[0] === 'consentimento_texto' ? ' style="grid-column:1/-1"' : '') + '><label for="r_' + c[0] + '">' + c[1] + '</label>' + (c[0] === 'consentimento_texto' ? '<textarea id="r_' + c[0] + '" rows="3">' + esc(v) + '</textarea>' : '<input id="r_' + c[0] + '" value="' + esc(v) + '">') + '</div>'; }).join('');
   $('linkPlanilha').href = d.planilha;
@@ -389,7 +389,7 @@ function abrirParceiro(codigo, aviso) {
   if (codigo) { var base = CAPTURA || S.d.regras.url_captura || ''; link = base + (base.indexOf('?') >= 0 ? '&' : '?') + 'p=' + codigo + '&utm_source=parceiro&utm_medium=whatsapp&utm_campaign=indicacoes'; }
   gaveta('<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">' + (codigo ? esc(p.nome) + ' · ' + esc(codigo) : 'Novo parceiro') + '</h2><button class="btnp" onclick="fecharGaveta()">Fechar</button></div>' +
     (String(S.d.regras.captacao_aberta).toUpperCase() !== 'SIM' ? '<div class="ctx">A captação está fechada: só parceiros do tipo "Teste" conseguem enviar cadastros pelo link e entrar no portal. Para testar, escolha "Teste" no campo Tipo e salve.</div>' : '') +
-    '<div class="grid2">' + campo('pNome', 'Nome', p.nome) + campo('pUsuario', 'Usuário de acesso', p.usuario) + campo('pEmpresa', 'Empresa', p.empresa) +
+    '<div class="grid2">' + campo('pNome', 'Nome', p.nome) + campo('pUsuario', 'Usuário de acesso (em branco = primeiro nome)', p.usuario) + campo('pEmpresa', 'Empresa', p.empresa) +
     '<div><label for="pTipo">Tipo</label><select id="pTipo">' + tipos + '</select></div>' + campo('pEmail', 'E-mail', p.email) + campo('pZap', 'WhatsApp', p.whatsapp, 'tel') +
     campo('pPix', 'Chave Pix', p.chave_pix) + '<div><label for="pDoc">Documento</label><select id="pDoc">' + docs + '</select></div>' +
     '<div><label for="pStatus">Situação</label><select id="pStatus"><option' + (p.status === 'Ativo' ? ' selected' : '') + '>Ativo</option><option' + (p.status === 'Pausado' ? ' selected' : '') + '>Pausado</option></select></div>' +
@@ -407,10 +407,10 @@ function abrirParceiro(codigo, aviso) {
     api({ acao: 'c_parceiro_salvar', parceiro: dados }).then(function (r) {
       if (!r.ok) return msg($('pMsg'), false, r.erro);
       msg($('pMsg'), true, codigo ? 'Salvo.' : 'Parceiro ' + r.codigo + ' criado. Senha inicial: ' + r.senha_inicial + '.');
-      carregar().then(function () { if (!codigo) abrirParceiro(r.codigo, 'Parceiro ' + r.codigo + ' criado. Senha inicial: ' + r.senha_inicial + '. Envie ao parceiro o endereço do portal, o usuário e essa senha.'); });
+      carregar().then(function () { if (!codigo) abrirParceiro(r.codigo, 'Parceiro ' + r.codigo + ' criado. Usuário: ' + (r.usuario || '') + ' · senha inicial: ' + r.senha_inicial + '. Envie ao parceiro o endereço do portal, o usuário e essa senha.'); });
     });
   };
-  if ($('pReset')) $('pReset').onclick = function () { if (!confirm('Gerar uma senha inicial nova para este parceiro?')) return; api({ acao: 'c_parceiro_senha', codigo: codigo }).then(function (r) { if (!r.ok) return msg($('pMsg'), false, r.erro); msg($('pMsg'), true, 'Senha inicial nova: ' + r.senha_inicial + '.'); carregar(); }); };
+  if ($('pReset')) $('pReset').onclick = function () { if (!confirm('Voltar este parceiro para a senha inicial padrão? Ele troca no próximo acesso.')) return; api({ acao: 'c_parceiro_senha', codigo: codigo }).then(function (r) { if (!r.ok) return msg($('pMsg'), false, r.erro); msg($('pMsg'), true, 'Senha inicial nova: ' + r.senha_inicial + '.'); carregar(); }); };
 }
 
 function abrirConteudo(linha) {
