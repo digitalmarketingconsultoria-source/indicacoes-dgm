@@ -123,6 +123,7 @@ tr.clic{cursor:pointer} tr.clic:hover td{background:rgba(22,64,111,.6)}
   <button data-t="parceiros">Parceiros</button>
   <button data-t="fechamento">Fechamento do mês</button>
   <button data-t="conteudos">Conteúdos</button>
+  <button data-t="integ">Integrações</button>
   <button data-t="config">Configurações</button>
  </nav>
  <main class="wrap">
@@ -193,6 +194,55 @@ tr.clic{cursor:pointer} tr.clic:hover td{background:rgba(22,64,111,.6)}
    <div class="ctx">Mensagens da sequência de inbound (dia contado a partir da entrada do lead) e materiais de divulgação dos parceiros (etapa "Parceiro"). Use {nome}, {parceiro} e {agenda} nas mensagens, e {link} nos materiais.</div>
    <button class="btn" id="novoCont">Nova mensagem</button>
    <div id="listaCont"></div>
+  </section>
+
+  <section data-s="integ" class="hidden">
+   <div class="ctx">Ligue o painel às ferramentas que você já usa. Cada integração começa desligada; você liga quando quiser. A planilha da DGM continua sendo a base de tudo.</div>
+   <div class="card"><b>Avisos no celular</b>
+    <p class="mini">O aviso chega no celular mesmo com o app fechado: lead novo, lead de fundo de funil, lembrete da Conferência e, se quiser, acesso de parceiro ao portal. O e-mail continua igual.</p>
+    <div id="pEstado" class="mini"></div>
+    <div id="pChaveBox" class="hidden" style="margin-top:8px"><label for="pChave">Chave da API do Firebase (apiKey)</label><input id="pChave" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Começa com AIza">
+     <p class="mini">Onde achar: Firebase › projeto NotifApps › Configurações do projeto › Geral › app Indique DGM › copie o valor de apiKey. Ela fica guardada no servidor.</p>
+     <button class="btn" id="pChaveSalvar">Salvar chave</button></div>
+    <div class="grid2" style="margin-top:10px"><div><label for="pLead">Lead novo</label><select id="pLead"><option value="SIM">Avisar</option><option value="NAO">Não avisar</option></select></div>
+    <div><label for="pConf">Lembrete da Conferência</label><select id="pConf"><option value="SIM">Avisar</option><option value="NAO">Não avisar</option></select></div>
+    <div><label for="pAcesso">Parceiro entrou no portal</label><select id="pAcesso"><option value="NAO">Não avisar</option><option value="SIM">Avisar</option></select></div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" id="pAtivar">Ativar avisos neste aparelho</button><button class="btnp" id="pSalvarPrefs">Salvar escolhas</button><button class="btnp" id="pTeste">Mandar aviso de teste</button></div>
+    <div id="pMsg" class="hidden"></div>
+    <div id="pAparelhos" class="mini" style="margin-top:8px"></div>
+   </div>
+   <div class="card"><b>Agenda da DGM</b>
+    <p class="mini">Quando você marca a data e o horário da call no lead, o painel cria o evento na sua agenda, com WhatsApp, parceiro e o que o lead precisa. O lead não recebe convite.</p>
+    <div class="grid2"><div><label for="iAgAtiva">Criar evento na agenda</label><select id="iAgAtiva"><option value="NAO">Desligado</option><option value="SIM">Ligado</option></select></div>
+    <div><label for="iAgId">Agenda</label><select id="iAgId"></select></div>
+    <div><label for="iAgDur">Duração da call (minutos)</label><input id="iAgDur" inputmode="numeric"></div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" id="iAgSalvar">Salvar agenda</button><button class="btnp" id="iAgTestar">Testar</button></div>
+    <div id="iAgMsg" class="hidden"></div>
+    <div style="margin-top:12px"><b style="font-size:14px">Próximas calls</b><div id="iCalls" class="mini" style="margin-top:6px"></div></div>
+   </div>
+   <div class="card"><b>Planilha (Google Sheets e Excel)</b>
+    <p class="mini">Os leads, parceiros, comissões e pagamentos ficam na planilha da DGM. Abra no Google Sheets ou baixe uma cópia em Excel.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" id="iPlanAbrir" target="_blank" rel="noopener">Abrir no Google Sheets</a><a class="btnp" id="iPlanXlsx" target="_blank" rel="noopener">Baixar em Excel</a></div>
+   </div>
+   <div class="card"><b>Trello</b>
+    <p class="mini">Cada lead novo vira um cartão na lista que você escolher, e cada mudança de etapa entra como comentário no cartão. Para conectar: entre em trello.com/power-ups/admin com a sua conta do Trello, crie uma chave de API e gere o token. Cole os dois aqui.</p>
+    <div class="grid2"><div><label for="iTrKey">Chave de API do Trello</label><input id="iTrKey" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+    <div><label for="iTrTok">Token do Trello</label><input id="iTrTok" autocomplete="off" autocapitalize="none" spellcheck="false"></div></div>
+    <div id="iTrEstado" class="mini" style="margin-top:6px"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btnp" id="iTrConectar">Conectar e buscar quadros</button><button class="btnp hidden" id="iTrDesligar">Desconectar</button></div>
+    <div class="grid2" style="margin-top:10px"><div><label for="iTrQuadro">Quadro</label><select id="iTrQuadro"><option value="">Conecte para ver os quadros</option></select></div>
+    <div><label for="iTrLista">Lista que recebe os leads</label><select id="iTrLista"></select></div>
+    <div><label for="iTrAtivo">Criar cartão para cada lead</label><select id="iTrAtivo"><option value="NAO">Desligado</option><option value="SIM">Ligado</option></select></div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" id="iTrSalvar">Salvar Trello</button><button class="btnp" id="iTrTestar">Testar</button></div>
+    <div id="iTrMsg" class="hidden"></div>
+   </div>
+   <div class="card"><b>Outras plataformas (Zapier, Make, n8n)</b>
+    <p class="mini">Cole o endereço de webhook da plataforma. O painel manda cada lead novo e cada mudança de etapa, e de lá você leva para qualquer ferramenta (CRM, Notion, planilha do Excel online e outras).</p>
+    <div class="grid2"><div style="grid-column:1/-1"><label for="iWhUrl">Endereço do webhook (https://...)</label><input id="iWhUrl" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+    <div><label for="iWhAtivo">Mandar os eventos</label><select id="iWhAtivo"><option value="NAO">Desligado</option><option value="SIM">Ligado</option></select></div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" id="iWhSalvar">Salvar</button><button class="btnp" id="iWhTestar">Mandar teste</button></div>
+    <div id="iWhMsg" class="hidden"></div>
+   </div>
   </section>
 
   <section data-s="config" class="hidden">
@@ -368,7 +418,7 @@ function abrirLead(id) {
     '<div class="mini">Nível: ' + esc(l.nivel) + (l.motivo_descarte ? ' · ' + esc(l.motivo_descarte) : '') + (l.data_qualificado ? ' · qualificado em ' + dataBR(l.data_qualificado) : '') + (l.data_fechamento ? ' · fechado em ' + dataBR(l.data_fechamento) : '') + '</div></div>' +
     '<label>Parceiro</label><select id="gParc">' + opsP + '</select>' +
     '<label>Etapa</label><select id="gEtapa">' + opsEt + '</select>' +
-    '<div class="grid2"><div><label>Data da call</label><input type="date" id="gCall" value="' + esc(l.data_call.slice(0, 10)) + '"></div><div><label>Valor da proposta (R$)</label><input id="gProp" value="' + esc(l.valor_proposta) + '"></div>' +
+    '<div class="grid2"><div><label>Data da call</label><input type="date" id="gCall" value="' + esc(l.data_call.slice(0, 10)) + '"></div><div><label>Horário da call</label><input type="time" id="gHora" value="' + esc(String(l.data_call).slice(11, 16)) + '"></div><div><label>Valor da proposta (R$)</label><input id="gProp" value="' + esc(l.valor_proposta) + '"></div>' +
     '<div><label>Valor do contrato (R$)</label><input id="gCont" value="' + esc(l.valor_contrato) + '"></div><div><label>Número de parcelas</label><input id="gParcN" value="' + esc(l.parcelas) + '"></div></div>' +
     '<label>Observações</label><textarea id="gObs" rows="3">' + esc(l.observacoes) + '</textarea>' +
     '<div id="gMsg" class="hidden"></div>' +
@@ -376,7 +426,7 @@ function abrirLead(id) {
     (l.nivel === 'Descartado' ? '<button class="btnp" id="gReativar">Desfazer descarte</button>' : '<select id="gDesc" style="width:auto"><option value="">Descartar por...</option><option>Telefone inválido</option><option>Lead duplicado</option><option>Cliente atual da DGM</option><option>Cadastro feito pelo próprio parceiro</option><option>Pediu para não ser contatado</option></select>') + '</div>' +
     (l.data_fechamento ? '<div class="card"><b>Registrar parcela paga pelo cliente</b><div class="grid2"><div><label>Data</label><input type="date" id="gPData" value="' + new Date().toISOString().slice(0, 10) + '"></div><div><label>Valor recebido (R$)</label><input id="gPValor"></div></div><button class="btn peq" style="margin-top:10px" id="gPSalvar">Registrar parcela</button><div id="gPMsg" class="hidden"></div></div>' : ''));
   $('gSalvar').onclick = function () {
-    var campos = { etapa: $('gEtapa').value, data_call: $('gCall').value, valor_proposta: $('gProp').value, valor_contrato: $('gCont').value, parcelas: $('gParcN').value, observacoes: $('gObs').value };
+    var campos = { etapa: $('gEtapa').value, data_call: $('gCall').value ? $('gCall').value + ($('gHora').value ? ' ' + $('gHora').value : '') : '', valor_proposta: $('gProp').value, valor_contrato: $('gCont').value, parcelas: $('gParcN').value, observacoes: $('gObs').value };
     if ($('gParc').value !== l.codigo_parceiro) campos.codigo_parceiro = $('gParc').value;
     if ($('gEtapa').value === 'Perdido' && confirm('Parar também as mensagens da sequência para este lead?')) campos.parou_mensagens = 'SIM';
     api({ acao: 'c_lead_atualizar', id: l.id, campos: campos }).then(function (r) { if (!r.ok) return msg($('gMsg'), false, r.erro); msg($('gMsg'), true, 'Salvo.'); carregar(); setTimeout(fecharGaveta, 700); });
@@ -482,6 +532,7 @@ $('tabs').onclick = function (e) {
   [].forEach.call($('tabs').children, function (x) { x.classList.toggle('on', x === b); });
   [].forEach.call(document.querySelectorAll('section[data-s]'), function (s) { s.classList.toggle('hidden', s.dataset.s !== S.tab); });
   $('periodo').classList.toggle('hidden', S.tab !== 'geral');
+  if (S.tab === 'integ') carregarInteg();
 };
 $('periodo').onclick = function (e) {
   var b = e.target.closest('button[data-p]'); if (!b) return;
@@ -498,6 +549,7 @@ var TOUR = [
   ['inbound', 'Inbound hoje', 'Quem está no dia de receber a próxima mensagem. Abra no WhatsApp Business, envie e marque como enviada.'],
   ['parceiros', 'Parceiros', 'Cadastre os parceiros do piloto. Cada um recebe código, link, QR code e uma senha inicial.'],
   ['fechamento', 'Fechamento do mês', 'O mês fecha sozinho no dia 1. Aqui você marca os pagamentos por Pix e registra as parcelas que geram comissão.'],
+  ['integ', 'Integrações', 'Ligue o painel à agenda da DGM, à planilha (Google Sheets e Excel), ao Trello e a outras plataformas.'],
   ['config', 'Configurações', 'Valores, tetos, prazos, WhatsApp da DGM, link da agenda e as chaves para abrir a captação e os avisos aos parceiros.']
 ];
 var tourI = 0;
@@ -529,8 +581,106 @@ function instalar() { if (!promptInstalar) return; promptInstalar.prompt(); prom
 $('btnInstalar').onclick = instalar; $('instAgora').onclick = instalar;
 $('instDepois').onclick = function () { localStorage.setItem('dgm_c_inst_nao', '1'); $('faixaInst').classList.add('hidden'); };
 setTimeout(mostrarFaixaInst, 1500);
+/* Integrações */
+var INTEG = null, QUADROS = [];
+function carregarInteg() {
+  carregarPush();
+  return api({ acao: 'c_integracoes' }).then(function (r) { if (!r.ok) return msg($('iAgMsg'), false, r.erro); INTEG = r; desenharInteg(); });
+}
+function desenharInteg() {
+  var g = INTEG;
+  $('iAgAtiva').value = g.agenda.ativa ? 'SIM' : 'NAO'; $('iAgDur').value = g.agenda.duracao;
+  $('iAgId').innerHTML = '<option value="">Agenda principal da DGM</option>' + g.agenda.agendas.map(function (a) { return '<option value="' + esc(a.id) + '"' + (a.id === g.agenda.id ? ' selected' : '') + '>' + esc(a.nome) + '</option>'; }).join('');
+  $('iCalls').innerHTML = g.calls.length ? g.calls.map(function (c) { return '<div>' + dataBR(c.data_call) + ' · <b>' + esc(c.nome) + '</b>' + (c.empresa ? ' · ' + esc(c.empresa) : '') + (c.parceiro ? ' · ' + esc(c.parceiro) : '') + (c.na_agenda ? ' · na agenda' : (String(c.data_call).length < 16 ? ' · sem horário' : '')) + '</div>'; }).join('') : 'Nenhuma call marcada a partir de hoje.';
+  $('iPlanAbrir').href = g.planilha.url; $('iPlanXlsx').href = g.planilha.xlsx;
+  $('iTrEstado').textContent = g.trello.tem_chave ? 'Trello conectado' + (g.trello.lista_nome ? ' · lista: ' + g.trello.lista_nome : '') + '. A chave e o token ficam guardados no servidor e não aparecem aqui.' : 'Trello ainda não conectado.';
+  $('iTrDesligar').classList.toggle('hidden', !g.trello.tem_chave);
+  $('iTrAtivo').value = g.trello.ativo ? 'SIM' : 'NAO';
+  if (!QUADROS.length && g.trello.lista) $('iTrLista').innerHTML = '<option value="' + esc(g.trello.lista) + '">' + esc(g.trello.lista_nome || 'Lista escolhida') + '</option>';
+  $('iWhUrl').value = g.webhook.url; $('iWhAtivo').value = g.webhook.ativo ? 'SIM' : 'NAO';
+}
+function salvarInteg(dados, el, ok) {
+  return api({ acao: 'c_integracoes_salvar', integ: dados }).then(function (r) { if (!r.ok) return msg(el, false, r.erro); INTEG = r; desenharInteg(); msg(el, true, ok); return r; });
+}
+function testarInteg(qual, el) {
+  msg(el, true, 'Testando...');
+  api({ acao: 'c_integracao_testar', qual: qual }).then(function (r) { msg(el, r.ok, r.ok ? r.msg : r.erro); });
+}
+function listasDoQuadro() {
+  var q = QUADROS.filter(function (x) { return x.id === $('iTrQuadro').value; })[0];
+  $('iTrLista').innerHTML = q ? q.listas.map(function (l) { return '<option value="' + esc(l.id) + '"' + (INTEG && l.id === INTEG.trello.lista ? ' selected' : '') + '>' + esc(l.nome) + '</option>'; }).join('') : '';
+}
+$('iAgSalvar').onclick = function () { salvarInteg({ agenda_ativa: $('iAgAtiva').value, agenda_id: $('iAgId').value, agenda_duracao: $('iAgDur').value }, $('iAgMsg'), 'Agenda salva.'); };
+$('iAgTestar').onclick = function () { testarInteg('agenda', $('iAgMsg')); };
+$('iTrConectar').onclick = function () {
+  var d = {}; if ($('iTrKey').value.trim()) d.trello_key = $('iTrKey').value.trim(); if ($('iTrTok').value.trim()) d.trello_token = $('iTrTok').value.trim();
+  msg($('iTrMsg'), true, 'Conectando...');
+  salvarInteg(d, $('iTrMsg'), 'Chave salva.').then(function () {
+    $('iTrKey').value = ''; $('iTrTok').value = '';
+    return api({ acao: 'c_trello_quadros' });
+  }).then(function (r) {
+    if (!r) return; if (!r.ok) return msg($('iTrMsg'), false, r.erro);
+    QUADROS = r.quadros;
+    var atual = INTEG.trello.lista, qSel = QUADROS.filter(function (q) { return q.listas.some(function (l) { return l.id === atual; }); })[0];
+    $('iTrQuadro').innerHTML = '<option value="">Escolha o quadro</option>' + QUADROS.map(function (q) { return '<option value="' + esc(q.id) + '"' + (qSel && qSel.id === q.id ? ' selected' : '') + '>' + esc(q.nome) + '</option>'; }).join('');
+    listasDoQuadro(); msg($('iTrMsg'), true, 'Trello conectado. Escolha o quadro e a lista e toque em Salvar Trello.');
+  });
+};
+$('iTrQuadro').onchange = listasDoQuadro;
+$('iTrDesligar').onclick = function () { if (!confirm('Desconectar o Trello? Os cartões já criados continuam no Trello.')) return; QUADROS = []; salvarInteg({ trello_desligar: true }, $('iTrMsg'), 'Trello desconectado.'); };
+$('iTrSalvar').onclick = function () {
+  var q = $('iTrQuadro'), l = $('iTrLista'), d = { trello_ativo: $('iTrAtivo').value };
+  if (l.value) { d.trello_lista = l.value; d.trello_lista_nome = (q.selectedIndex > 0 ? q.options[q.selectedIndex].text + ' › ' : '') + l.options[l.selectedIndex].text; }
+  if (d.trello_ativo === 'SIM' && !l.value && !(INTEG && INTEG.trello.lista)) return msg($('iTrMsg'), false, 'Escolha a lista que recebe os leads.');
+  salvarInteg(d, $('iTrMsg'), 'Trello salvo.');
+};
+$('iTrTestar').onclick = function () { testarInteg('trello', $('iTrMsg')); };
+$('iWhSalvar').onclick = function () { salvarInteg({ webhook_url: $('iWhUrl').value.trim(), webhook_ativo: $('iWhAtivo').value }, $('iWhMsg'), 'Salvo.'); };
+$('iWhTestar').onclick = function () { testarInteg('webhook', $('iWhMsg')); };
+/* Avisos no celular */
+var PUSH = null;
+function carregarPush() { return api({ acao: 'c_push_config' }).then(function (r) { if (!r.ok) return msg($('pMsg'), false, r.erro); PUSH = r; desenharPush(); }); }
+function desenharPush() {
+  var g = PUSH, suporta = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  $('pChaveBox').classList.toggle('hidden', g.pronto);
+  $('pEstado').textContent = !suporta ? 'Este navegador não recebe avisos. No celular, use o Chrome com o painel instalado.' :
+    !g.pronto ? 'Falta só colar a chave do Firebase abaixo (uma vez).' :
+    (Notification.permission === 'denied' ? 'Os avisos estão bloqueados neste aparelho. Libere nas configurações do Chrome (Notificações) e toque em Ativar.' : 'Pronto para ativar.');
+  $('pLead').value = g.prefs.push_lead ? 'SIM' : 'NAO'; $('pConf').value = g.prefs.push_conferencia ? 'SIM' : 'NAO'; $('pAcesso').value = g.prefs.push_acesso ? 'SIM' : 'NAO';
+  $('pAparelhos').innerHTML = g.aparelhos.length ? '<b>Aparelhos com avisos:</b> ' + g.aparelhos.map(function (a) { return esc(a.nome) + ' (desde ' + dataBR(a.em) + ') <a href="#" data-tirar="' + esc(a.fim) + '">tirar</a>'; }).join(' · ') : 'Nenhum aparelho com avisos ainda.';
+}
+function carregarScript(src) { return new Promise(function (ok, erro) { if (document.querySelector('script[src="' + src + '"]')) return ok(); var x = document.createElement('script'); x.src = src; x.onload = ok; x.onerror = erro; document.head.appendChild(x); }); }
+function nomeAparelho() { var u = navigator.userAgent; return /Android/i.test(u) ? 'Celular Android' : /iPhone|iPad/i.test(u) ? 'iPhone' : /Windows/i.test(u) ? 'Computador Windows' : /Mac/i.test(u) ? 'Mac' : 'Aparelho'; }
+$('pChaveSalvar').onclick = function () {
+  var k = $('pChave').value.trim(); if (!k) return msg($('pMsg'), false, 'Cole a chave primeiro.');
+  api({ acao: 'c_push_salvar', push: { apiKey: k } }).then(function (r) { if (!r.ok) return msg($('pMsg'), false, r.erro); $('pChave').value = ''; PUSH = r; desenharPush(); msg($('pMsg'), true, 'Chave salva. Agora toque em Ativar avisos neste aparelho.'); });
+};
+$('pSalvarPrefs').onclick = function () {
+  api({ acao: 'c_push_salvar', push: { push_lead: $('pLead').value, push_conferencia: $('pConf').value, push_acesso: $('pAcesso').value } }).then(function (r) { if (!r.ok) return msg($('pMsg'), false, r.erro); PUSH = r; desenharPush(); msg($('pMsg'), true, 'Escolhas salvas.'); });
+};
+$('pAtivar').onclick = function () {
+  if (!PUSH || !PUSH.pronto) return msg($('pMsg'), false, 'Cole a chave do Firebase primeiro.');
+  if (!('serviceWorker' in navigator) || !('PushManager' in window)) return msg($('pMsg'), false, 'Este navegador não recebe avisos.');
+  msg($('pMsg'), true, 'Ativando...');
+  var V = 'https://www.gstatic.com/firebasejs/10.12.2/';
+  Notification.requestPermission().then(function (perm) {
+    if (perm !== 'granted') throw new Error('Permissão de notificação não liberada.');
+    return carregarScript(V + 'firebase-app-compat.js').then(function () { return carregarScript(V + 'firebase-messaging-compat.js'); });
+  }).then(function () {
+    if (!firebase.apps.length) firebase.initializeApp(PUSH.cfg);
+    return navigator.serviceWorker.ready;
+  }).then(function (reg) {
+    return firebase.messaging().getToken({ vapidKey: PUSH.vapidKey, serviceWorkerRegistration: reg });
+  }).then(function (tok) {
+    if (!tok) throw new Error('O aparelho não devolveu o código.');
+    return api({ acao: 'c_push_registrar', token_push: tok, nome: nomeAparelho() });
+  }).then(function (r) { if (!r.ok) return msg($('pMsg'), false, r.erro); PUSH = r; desenharPush(); msg($('pMsg'), true, 'Avisos ativados neste aparelho. Toque em Mandar aviso de teste.'); })
+    .catch(function (e) { msg($('pMsg'), false, 'Não deu para ativar: ' + (e && e.message ? e.message : e)); });
+};
+$('pTeste').onclick = function () { msg($('pMsg'), true, 'Enviando...'); api({ acao: 'c_push_teste' }).then(function (r) { msg($('pMsg'), r.ok, r.ok ? r.msg : r.erro); }); };
+$('pAparelhos').onclick = function (e) { var a = e.target.closest('[data-tirar]'); if (!a) return; e.preventDefault(); api({ acao: 'c_push_remover', fim: a.dataset.tirar }).then(function (r) { if (r.ok) { PUSH = r; desenharPush(); } }); };
 /* Versão do painel: o botão Atualizar busca os ajustes publicados */
-var APP_VERSAO = '1.3';
+var APP_VERSAO = '1.5';
 [].forEach.call(document.querySelectorAll('.vApp'), function (el) { el.textContent = APP_VERSAO; });
 function checarVersao(aplicar) {
   return fetch('versao.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) {
