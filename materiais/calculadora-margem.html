@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b2448">
+<title>Calculadora de preço mínimo e margem real · DGM Consultoria em Marketplaces</title>
+<meta name="claude:search" content="Calculadora de preço mínimo, margem real e ROAS mínimo para vender no Mercado Livre e na Shopee. O seller informa custo, embalagem, frete, tarifa, imposto, ADS e margem desejada e vê o preço mínimo, a margem no preço de hoje e o ROAS que o ADS precisa ter. Página escura com botões dourados.">
+<meta name="description" content="Descubra quanto sobra de verdade em cada venda e o menor preço que ainda deixa a margem que você quer.">
+<link rel="icon" href="../icon-192.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body data-material="Calculadora de margem">
+<div class="wrap">
+<header class="top"><img src="../logo.png" alt="DGM Consultoria em Marketplaces"><a class="volta" href="index.html">Todos os materiais</a></header>
+<main>
+<span class="selo">Ferramenta gratuita · Mercado Livre e Shopee</span>
+<h1>Calculadora de preço mínimo e margem real</h1>
+<p class="lead">Descubra quanto sobra de verdade em cada venda e o menor preço que ainda deixa a margem que você quer.</p>
+<p class="meta">Os valores de exemplo já vêm preenchidos: troque pelos do seu produto</p>
+
+<div class="tabs" role="group" aria-label="Escolha o canal">
+  <button type="button" id="tML" aria-pressed="true">Mercado Livre</button>
+  <button type="button" id="tSH" aria-pressed="false">Shopee</button>
+</div>
+<div class="grid2">
+  <div class="card">
+    <h3 style="margin-top:0">Custos de uma unidade</h3>
+    <label for="cProd">Custo do produto (R$)</label><input type="number" id="cProd" inputmode="decimal" min="0" step="0.01" value="40">
+    <label for="cEmb">Embalagem e etiqueta (R$)</label><input type="number" id="cEmb" inputmode="decimal" min="0" step="0.01" value="2">
+    <label for="cFrete">Frete que fica com você (R$)</label><input type="number" id="cFrete" inputmode="decimal" min="0" step="0.01" value="12">
+    <div class="dica" id="dFrete">No Mercado Livre, a partir de R$ 19 você paga parte do frete grátis. Veja o valor no anúncio.</div>
+    <div id="blocoML">
+      <label for="cTar">Tarifa do Mercado Livre (%)</label><input type="number" id="cTar" inputmode="decimal" min="0" max="60" step="0.1" value="12">
+      <div class="dica">Clássico costuma ficar entre 10% e 14%, Premium entre 15% e 19%, conforme a categoria.</div>
+      <label for="cFixo">Custo fixo por unidade (R$)</label><input type="number" id="cFixo" inputmode="decimal" min="0" step="0.01" value="0">
+      <div class="dica">Produtos abaixo de R$ 79 podem pagar um valor fixo por venda.</div>
+    </div>
+    <div id="blocoSH" class="hidden"><div class="ctx">Comissão e taxa fixa entram sozinhas, pela faixa de preço da Shopee (tabela de 01/10/2026).</div></div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">Percentuais e preço</h3>
+    <label for="pImp">Imposto (%)</label><input type="number" id="pImp" inputmode="decimal" min="0" max="40" step="0.1" value="6">
+    <div class="dica">MEI paga um valor fixo por mês: use 0.</div>
+    <label for="pAds">ADS (%)</label><input type="number" id="pAds" inputmode="decimal" min="0" max="50" step="0.1" value="5">
+    <label for="pMg">Margem que você quer (%)</label><input type="number" id="pMg" inputmode="decimal" min="0" max="60" step="0.1" value="15">
+    <label for="pAtual">Seu preço de venda hoje (R$)</label><input type="number" id="pAtual" inputmode="decimal" min="0" step="0.01" value="79.9">
+  </div>
+</div>
+<div class="card" aria-live="polite">
+  <div class="grid3">
+    <div><div class="numero" id="rMin">R$ 0</div><div class="rot">preço mínimo para a margem que você quer</div></div>
+    <div><div class="numero" id="rMg">0%</div><div class="rot" id="rMgT">margem real no seu preço de hoje</div></div>
+    <div><div class="numero" id="rRoas">0</div><div class="rot">ROAS mínimo para o ADS não dar prejuízo</div></div>
+  </div>
+  <p id="rTxt" style="margin:14px 0 0"></p>
+  <p id="rAlerta" class="at hidden" style="margin:8px 0 0"></p>
+</div>
+<details class="card"><summary><b>Como a conta é feita</b></summary>
+<p>Preço mínimo = (produto + embalagem + frete + custo fixo) ÷ (1 − tarifa − imposto − ADS − margem).</p>
+<p>Margem real = o que sobra do seu preço de hoje depois de todos os custos, dividido pelo preço.</p>
+<p>ROAS mínimo = 1 ÷ margem antes do ADS. Se a campanha vender menos que isso para cada R$ 1 investido, a venda pelo ADS dá prejuízo.</p>
+<p>Na Shopee, cada faixa de preço tem comissão e taxa fixa próprias: até R$ 79,99 são 20% e R$ 4,50; de R$ 80 a R$ 99,99, 14% e R$ 16; de R$ 100 a R$ 199,99, 14% e R$ 20; a partir de R$ 200, 14% e R$ 26. Abaixo de R$ 9, a taxa fixa é a metade do preço.</p>
+</details>
+
+
+<section class="cta" aria-labelledby="cta-t">
+  <h2 id="cta-t">Quer que eu olhe a sua conta?</h2>
+  <p>No diagnóstico gratuito eu olho reputação, preços, ADS e os anúncios que mais vendem, e te mostro onde está o maior ganho da sua operação.</p>
+  <a class="btn cheio hidden" data-cta data-texto="" href="#" rel="noopener" target="_blank">Quero o diagnóstico gratuito</a>
+  <p class="alt">Para marcar, responda a mensagem do Carlos no WhatsApp com a palavra <b>DIAGNÓSTICO</b>.</p>
+</section>
+<p class="fontes">Fontes: fórmula do preço mínimo do curso de Mercado Livre da DGM e tabela de comissão da Shopee de 01/10/2026 citada por fontes do setor, lidas em dezembro de 2026. Tarifas, fretes e faixas mudam: confira sempre na sua conta.</p>
+</main>
+<footer>DGM Consultoria em Marketplaces · Estratégia e execução em marketplaces · <a href="../privacidade.html">Privacidade</a></footer>
+</div>
+<script src="dgm.js"></script>
+<script>
+{
+const FX=[[0,79.99,.20,4.5],[80,99.99,.14,16],[100,199.99,.14,20],[200,1e9,.14,26]];
+let canal='ML';
+const $=i=>document.getElementById(i),n=i=>Math.max(0,parseFloat(String($(i).value).replace(',','.'))||0);
+const brl=v=>isFinite(v)?v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):'sem preço possível';
+function taxaSH(p){if(p<9)return[.20,p/2];for(const f of FX)if(p>=f[0]&&p<=f[1])return[f[2],f[3]];return[.14,26]}
+function calc(){
+  const base=n('cProd')+n('cEmb')+n('cFrete'),imp=n('pImp')/100,ads=n('pAds')/100,mg=n('pMg')/100,pa=n('pAtual');
+  let pmin=Infinity,com,fixo;
+  if(canal==='ML'){com=n('cTar')/100;fixo=n('cFixo');const d=1-com-imp-ads-mg;pmin=d>0?(base+fixo)/d:Infinity}
+  else{
+    const d0=1-.20-imp-ads-mg-.5; if(d0>0){const p=base/d0;if(p<9)pmin=p}
+    if(!isFinite(pmin))for(const f of FX){const d=1-f[2]-imp-ads-mg;if(d<=0)continue;const p=(base+f[3])/d;if(p>=f[0]&&p<=f[1]){pmin=p;break}if(p<f[0]){pmin=f[0];break}}
+  }
+  let tc,tf;if(canal==='ML'){tc=n('cTar')/100;tf=n('cFixo')}else{[tc,tf]=taxaSH(pa)}
+  const lucro=pa-base-tf-pa*(tc+imp+ads),mreal=pa>0?lucro/pa:0,mAntes=pa>0?(lucro+pa*ads)/pa:0;
+  $('rMin').textContent=brl(pmin);
+  $('rMg').textContent=(mreal*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
+  $('rMg').className='numero '+(mreal<0?'no':mreal<.10?'at':'ok');
+  $('rRoas').textContent=mAntes>0?(1/mAntes).toLocaleString('pt-BR',{maximumFractionDigits:1}):'sem margem';
+  let t='';
+  if(pa<=0)t='Preencha o seu preço de hoje para ver a margem real.';
+  else if(mreal<0)t='No preço de hoje, cada venda dá prejuízo de '+brl(-lucro)+'. Reveja preço, fornecedor, kit ou tipo de anúncio.';
+  else if(mreal<.10)t='No preço de hoje sobram '+brl(lucro)+' por venda. Margem abaixo de 10% é apertada para ADS, promoção e devoluções.';
+  else t='No preço de hoje sobram '+brl(lucro)+' por venda, depois de todos os custos que você informou.';
+  if(isFinite(pmin)&&pa>0&&pa<pmin)t+=' Para chegar à margem que você quer, o preço precisa ser pelo menos '+brl(pmin)+'.';
+  $('rTxt').textContent=t;
+  const al=$('rAlerta');
+  if(canal==='SH'&&pa>=80&&pa<87.79){al.textContent='Atenção: entre R$ 80 e cerca de R$ 87,78 você recebe menos do que vendendo a R$ 79,99, por causa da troca de faixa da Shopee.';al.classList.remove('hidden')}else al.classList.add('hidden');
+}
+function trocar(c){canal=c;$('tML').setAttribute('aria-pressed',c==='ML');$('tSH').setAttribute('aria-pressed',c==='SH');
+ $('blocoML').classList.toggle('hidden',c!=='ML');$('blocoSH').classList.toggle('hidden',c!=='SH');
+ $('dFrete').textContent=c==='ML'?'No Mercado Livre, a partir de R$ 19 você paga parte do frete grátis. Veja o valor no anúncio.':'Na Shopee o frete grátis é obrigatório. Se o frete passar do teto do cupom (R$ 20, R$ 30 ou R$ 40 conforme o preço), a diferença fica com você.';
+ document.body.dataset.material='Calculadora de margem ('+(c==='ML'?'Mercado Livre':'Shopee')+')';if(window.DGM&&DGM.cfg)DGM.montar(DGM.cfg);calc()}
+$('tML').onclick=()=>trocar('ML');$('tSH').onclick=()=>trocar('SH');
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));calc();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
