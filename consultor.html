@@ -96,7 +96,7 @@ tr.clic{cursor:pointer} tr.clic:hover td{background:rgba(22,64,111,.6)}
  <button class="btn w" id="enviarCod">Enviar código para o Gmail da DGM</button>
  <form id="fCriar" class="hidden">
   <label for="cCod">Código recebido</label><input id="cCod" inputmode="numeric" maxlength="6" required>
-  <label for="cSenha">Sua senha</label><input id="cSenha" type="text" autocomplete="off" required>
+  <label for="cSenha">Sua senha</label><input id="cSenha" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required>
   <button class="btn w" style="margin-top:14px">Salvar e entrar</button>
  </form>
  <div id="cMsg" class="hidden"></div>
@@ -226,7 +226,7 @@ function abrirLogin() {
 }
 $('fLogin').onsubmit = function (e) {
   e.preventDefault(); $('lErro').classList.add('hidden');
-  post({ acao: 'c_login', senha: $('ls').value }).then(function (r) {
+  post({ acao: 'c_login', senha: $('ls').value.trim() }).then(function (r) {
     if (!r.ok) { $('lErro').textContent = r.erro; $('lErro').classList.remove('hidden'); return; }
     S.token = r.token; localStorage.setItem('dgm_c_tok', r.token); $('ls').value = ''; iniciar();
   });
@@ -243,7 +243,7 @@ $('enviarCod').onclick = function () {
 };
 $('fCriar').onsubmit = function (e) {
   e.preventDefault();
-  post({ acao: 'c_definir_senha', codigo: $('cCod').value, senha: $('cSenha').value }).then(function (r) {
+  post({ acao: 'c_definir_senha', codigo: $('cCod').value, senha: $('cSenha').value.trim() }).then(function (r) {
     if (!r.ok) return msg($('cMsg'), false, r.erro);
     S.token = r.token; localStorage.setItem('dgm_c_tok', r.token); $('cSenha').value = ''; iniciar();
   });
