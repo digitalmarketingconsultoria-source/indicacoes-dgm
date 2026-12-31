@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b2448">
+<link rel="manifest" href="manifest-parceiro.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Portal do parceiro · DGM</title>
+<style>
+:root{--bg:#0b2448;--panel:#11335f;--panel2:#16406f;--line:#24548a;--text:#f3f6fb;--muted:#b4c3d8;--blue:#3a9ad9;--gold:#d4af37;--gold2:#f0c94a;--ink:#141008;--pos:#6fe0a0;--neg:#ff9a9a}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.45}
+a{color:var(--gold2)}
+.hidden{display:none!important}
+.wrap{max-width:1000px;margin:0 auto;padding:0 14px 90px}
+header{display:flex;align-items:center;gap:12px;padding:16px 14px 6px;max-width:1000px;margin:0 auto;flex-wrap:wrap}
+header img{height:34px}
+header .quem{margin-left:auto;color:var(--muted);font-size:14px;text-align:right}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;max-width:1000px;margin:0 auto;scrollbar-width:none}
+.tabs button{flex:0 0 auto;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer}
+.tabs button.on{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:700}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.ctx{background:var(--panel2);border-left:4px solid var(--gold);border-radius:8px;padding:12px 14px;font-size:14px;margin:12px 0;color:var(--text)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:640px){.kpis{grid-template-columns:1fr 1fr}}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi small{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+.kpi b{font-size:26px;display:block;margin-top:2px}
+.kpi.ouro{border-color:var(--gold)}
+.kpi.ouro b{color:var(--gold2)}
+.per{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.per button,.btnp{background:transparent;color:var(--gold2);border:1px solid var(--gold);border-radius:10px;padding:7px 12px;font-size:14px;cursor:pointer}
+.per button.on{background:var(--gold);color:var(--ink);font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:var(--ink);border:0;border-radius:12px;padding:12px 18px;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--gold2)}
+.btn.w{width:100%}
+.btn:disabled{opacity:.6}
+input,select,textarea{width:100%;background:#0d2a52;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:16px;font-family:inherit}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+label{display:block;font-size:14px;margin:12px 0 5px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);padding:8px 6px;font-size:12px;text-transform:uppercase}
+td{border-bottom:1px solid rgba(36,84,138,.6);padding:9px 6px;color:var(--text)}
+.tag{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+.tag.ok{border-color:#2f7d55;color:var(--pos)}
+.tag.no{border-color:#7a2a3a;color:var(--neg)}
+.tag.ouro{border-color:var(--gold);color:var(--gold2)}
+.erro{background:#3b1620;border:1px solid #7a2a3a;color:#ffd5dc;border-radius:10px;padding:10px 12px;margin-top:10px}
+.sucesso{background:#123b2a;border:1px solid #2f7d55;color:#d9ffe9;border-radius:10px;padding:10px 12px;margin-top:10px}
+.login{max-width:420px;margin:40px auto;padding:0 14px}
+.linkbox{display:flex;gap:8px;align-items:center;background:#0d2a52;border:1px solid var(--line);border-radius:10px;padding:10px;word-break:break-all;font-size:14px}
+#qr{background:#fff;padding:12px;border-radius:12px;display:inline-block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+.vazio{color:var(--muted);text-align:center;padding:20px}
+.tour{position:fixed;inset:0;background:rgba(4,12,26,.78);z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:18px}
+.tour .caixa{background:var(--panel);border:1px solid var(--gold);border-radius:16px;max-width:480px;width:100%;padding:18px;margin-bottom:20px}
+.tour h3{margin:0 0 6px;color:var(--gold2)}
+.tour .acoes{display:flex;gap:8px;justify-content:space-between;margin-top:14px;align-items:center}
+.destaque{position:relative;z-index:60;box-shadow:0 0 0 3px var(--gold2)!important}
+.mini{font-size:13px;color:var(--muted)}
+.mat{white-space:pre-wrap;background:#0d2a52;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px}
+</style>
+</head>
+<body>
+
+<!-- Login -->
+<div id="telaLogin" class="login hidden">
+ <img src="logo.png" alt="DGM Consultoria em Marketplaces" style="height:40px">
+ <h2 style="margin:18px 0 4px">Portal do parceiro</h2>
+ <p class="mini">Acompanhe as suas indicações e quanto tem para receber.</p>
+ <form id="fLogin">
+  <label for="lu">Usuário</label><input id="lu" autocomplete="username" autocapitalize="none" required>
+  <label for="ls">Senha</label><input id="ls" type="password" autocomplete="current-password" required>
+  <label style="display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)"><input type="checkbox" id="lver" style="width:auto"> Mostrar a senha</label>
+  <div id="lErro" class="erro hidden"></div>
+  <button class="btn w" style="margin-top:16px" id="lBtn">Entrar</button>
+ </form>
+ <p class="mini" style="margin-top:16px">Esqueceu a senha? Fale com a DGM para receber uma senha nova.</p>
+</div>
+
+<!-- Troca de senha -->
+<div id="telaSenha" class="login hidden">
+ <img src="logo.png" alt="DGM" style="height:40px">
+ <h2 style="margin:18px 0 4px">Crie a sua senha</h2>
+ <div class="ctx">Este é o seu primeiro acesso. Troque a senha inicial por uma só sua, com pelo menos 6 caracteres.</div>
+ <form id="fSenha">
+  <label for="sn1">Senha nova</label><input id="sn1" type="password" autocomplete="new-password" required>
+  <label for="sn2">Repita a senha nova</label><input id="sn2" type="password" autocomplete="new-password" required>
+  <div id="sErro" class="erro hidden"></div>
+  <button class="btn w" style="margin-top:16px">Salvar e entrar</button>
+ </form>
+</div>
+
+<!-- App -->
+<div id="telaApp" class="hidden">
+ <header>
+  <img src="logo.png" alt="DGM Consultoria em Marketplaces">
+  <div class="quem"><div id="hNome"></div><div class="mini" id="hCodigo"></div></div>
+ </header>
+ <nav class="tabs" id="tabs">
+  <button data-t="inicio" class="on">Início</button>
+  <button data-t="indicacoes">Minhas indicações</button>
+  <button data-t="extrato">Extrato</button>
+  <button data-t="link">Meu link</button>
+  <button data-t="indicar">Indicar agora</button>
+  <button data-t="materiais">Materiais</button>
+  <button data-t="regras">Regras</button>
+  <button data-t="conta">Conta</button>
+ </nav>
+ <main class="wrap">
+  <div class="per" id="periodo">
+   <button data-p="atual" class="on">Mês atual</button>
+   <button data-p="anterior">Mês anterior</button>
+   <button data-p="livre">Escolher datas</button>
+   <span id="perLivre" class="hidden" style="display:flex;gap:6px;align-items:center"><input type="date" id="pDe" style="width:auto"> a <input type="date" id="pAte" style="width:auto"> <button id="pAplicar">Ver</button></span>
+  </div>
+
+  <section data-s="inicio">
+   <div class="ctx" id="ctxInicio">Aqui ficam os seus números no período escolhido. Cada lead válido gera valor para você, mesmo sem fechar contrato.</div>
+   <div class="kpis" id="kpis"></div>
+   <div class="card">
+    <b>Como você ganha</b>
+    <p class="mini" id="comoGanha" style="margin:6px 0 0"></p>
+   </div>
+   <button class="btnp" id="verTour">Ver o tour do portal</button>
+  </section>
+
+  <section data-s="indicacoes" class="hidden">
+   <div class="ctx">Lista das suas indicações no período. Por privacidade, você vê só o primeiro nome do lead e a etapa do atendimento.</div>
+   <div class="card" style="overflow-x:auto"><table><thead><tr><th>Data</th><th>Lead</th><th>Etapa</th><th>Valor</th></tr></thead><tbody id="tbInd"></tbody></table></div>
+  </section>
+
+  <section data-s="extrato" class="hidden">
+   <div class="ctx" id="ctxExtrato">O mês fecha no último dia e o pagamento sai por Pix até o dia 10 do mês seguinte.</div>
+   <div class="kpis" id="kpisExt"></div>
+   <div class="card" style="overflow-x:auto"><table><thead><tr><th>Mês</th><th>Válidos</th><th>Qualif.</th><th>Comissões</th><th>A receber</th><th>Situação</th></tr></thead><tbody id="tbExt"></tbody></table></div>
+  </section>
+
+  <section data-s="link" class="hidden">
+   <div class="ctx">Compartilhe o seu link, o QR code ou o botão de WhatsApp. Todo lead que chegar por eles fica marcado com o seu código.</div>
+   <div class="grid2">
+    <div class="card">
+     <b>Seu link</b>
+     <label for="canal">Onde vai compartilhar?</label>
+     <select id="canal"><option value="whatsapp">WhatsApp</option><option value="instagram">Instagram</option><option value="email">E-mail</option><option value="evento">Evento</option><option value="outro">Outro</option></select>
+     <div class="linkbox" style="margin-top:10px"><span id="meuLink" style="flex:1"></span></div>
+     <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+      <button class="btn" id="copiarLink">Copiar link</button>
+      <a class="btn" id="compartilharZap" target="_blank" rel="noopener" style="background:transparent;color:var(--gold2);border:1px solid var(--gold)">Enviar pelo WhatsApp</a>
+     </div>
+     <div id="linkOk" class="sucesso hidden">Link copiado.</div>
+    </div>
+    <div class="card" style="text-align:center">
+     <b>QR code</b>
+     <p class="mini">Para evento, cartão de visita ou balcão de loja.</p>
+     <div id="qr"></div>
+     <div><a class="btnp" id="baixarQr" download="qrcode-dgm.png" style="display:inline-block;margin-top:10px;text-decoration:none">Baixar QR code</a></div>
+    </div>
+   </div>
+   <div class="card">
+    <b>Botão de WhatsApp direto com a DGM</b>
+    <p class="mini">Para quem prefere falar direto. A mensagem já vai com o seu código.</p>
+    <div class="linkbox"><span id="zapDireto" style="flex:1"></span></div>
+    <button class="btnp" id="copiarZap" style="margin-top:10px">Copiar link do WhatsApp</button>
+   </div>
+  </section>
+
+  <section data-s="indicar" class="hidden">
+   <div class="ctx">Cadastre um contato que você conhece. Ele só conta depois de confirmar o interesse pelo link que você vai mandar para ele.</div>
+   <div class="card">
+    <form id="fIndicar">
+     <label for="iNome">Nome do contato</label><input id="iNome" required>
+     <label for="iZap">WhatsApp com DDD</label><input id="iZap" inputmode="tel" required>
+     <label for="iEmp">Empresa (opcional)</label><input id="iEmp">
+     <label for="iNec">O que ele precisa (opcional)</label><textarea id="iNec" rows="3"></textarea>
+     <div id="iErro" class="erro hidden"></div>
+     <button class="btn w" style="margin-top:14px" id="iBtn">Cadastrar indicação</button>
+    </form>
+    <div id="iOk" class="hidden">
+     <div class="sucesso">Indicação cadastrada. Agora envie o link de confirmação para o contato.</div>
+     <div class="linkbox" style="margin-top:10px"><span id="iLink" style="flex:1"></span></div>
+     <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+      <a class="btn" id="iZapEnviar" target="_blank" rel="noopener">Enviar pelo meu WhatsApp</a>
+      <button class="btnp" id="iNova">Cadastrar outra</button>
+     </div>
+    </div>
+   </div>
+  </section>
+
+  <section data-s="materiais" class="hidden">
+   <div class="ctx">Textos e materiais da DGM para você divulgar. Use sempre o seu link.</div>
+   <div id="listaMat"></div>
+  </section>
+
+  <section data-s="regras" class="hidden">
+   <div class="ctx">Resumo do regulamento do programa.</div>
+   <div class="card" id="regrasTexto"></div>
+  </section>
+
+  <section data-s="conta" class="hidden">
+   <div class="card">
+    <b>Trocar a senha</b>
+    <form id="fTroca">
+     <label for="tAtual">Senha atual</label><input id="tAtual" type="password" autocomplete="current-password" required>
+     <label for="tNova">Senha nova</label><input id="tNova" type="password" autocomplete="new-password" required>
+     <div id="tMsg" class="hidden"></div>
+     <button class="btn" style="margin-top:12px">Salvar</button>
+    </form>
+   </div>
+   <div class="card">
+    <b>Instalar no celular</b>
+    <p class="mini">No Android, abra este portal no Chrome, toque nos três pontinhos e em "Instalar app" ou "Adicionar à tela inicial".</p>
+    <button class="btn hidden" id="btnInstalar">Instalar o portal</button>
+   </div>
+   <button class="btnp" id="sair">Sair</button>
+  </section>
+ </main>
+</div>
+
+<div id="tour" class="tour hidden"><div class="caixa"><h3 id="tourT"></h3><div id="tourX"></div><div class="acoes"><span class="mini" id="tourN"></span><span><button class="btnp" id="tourPular">Pular</button> <button class="btn" id="tourProx">Próximo</button></span></div></div></div>
+
+<script src="qrcode.min.js"></script>
+<script>
+var API = 'https://script.google.com/macros/s/AKfycbxUjzBid13RlUipSQjLCLxAPFlhiowGz-ZummpuHcYZ0KdnOWniQ3xsS5LJRzD0Nc8_/exec';
+var CAPTURA = 'https://digitalmarketingconsultoria-source.github.io/indicacoes-dgm/';
+var S = { token: localStorage.getItem('dgm_p_tok') || '', dados: null, per: { tipo: 'atual' }, tab: 'inicio' };
+var $ = function (id) { return document.getElementById(id); };
+function brl(v) { return 'R$ ' + (Math.round((v || 0) * 100) / 100).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function mes(m) { var n = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez']; return n[parseInt(m.slice(5, 7), 10) - 1] + '/' + m.slice(0, 4); }
+function dataBR(d) { return d ? d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4) : ''; }
+function api(d) {
+  d.token = S.token;
+  return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) }).then(function (r) { return r.json(); })
+    .then(function (r) { if (r.sessao === false) { sair(true); throw new Error(r.erro); } return r; });
+}
+function tela(id) { ['telaLogin', 'telaSenha', 'telaApp'].forEach(function (t) { $(t).classList.toggle('hidden', t !== id); }); }
+function sair(silencioso) { if (!silencioso && S.token) api({ acao: 'p_sair' }).catch(function () {}); S.token = ''; localStorage.removeItem('dgm_p_tok'); tela('telaLogin'); }
+
+$('lver').onchange = function () { $('ls').type = this.checked ? 'text' : 'password'; };
+$('fLogin').onsubmit = function (e) {
+  e.preventDefault(); $('lErro').classList.add('hidden'); $('lBtn').disabled = true;
+  fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ acao: 'p_login', usuario: $('lu').value, senha: $('ls').value }) })
+    .then(function (r) { return r.json(); }).then(function (r) {
+      $('lBtn').disabled = false;
+      if (!r.ok) { $('lErro').textContent = r.erro; $('lErro').classList.remove('hidden'); return; }
+      S.token = r.token; localStorage.setItem('dgm_p_tok', r.token);
+      if (r.trocar_senha) tela('telaSenha'); else iniciar();
+    }).catch(function () { $('lBtn').disabled = false; $('lErro').textContent = 'Sem conexão agora.'; $('lErro').classList.remove('hidden'); });
+};
+$('fSenha').onsubmit = function (e) {
+  e.preventDefault(); var a = $('sn1').value, b = $('sn2').value;
+  if (a !== b) { $('sErro').textContent = 'As duas senhas não são iguais.'; $('sErro').classList.remove('hidden'); return; }
+  api({ acao: 'p_trocar_senha', forcada: true, nova: a }).then(function (r) {
+    if (!r.ok) { $('sErro').textContent = r.erro; $('sErro').classList.remove('hidden'); return; }
+    localStorage.removeItem('dgm_p_tour'); iniciar();
+  });
+};
+
+function periodoAtual() {
+  var hoje = new Date(); var y = hoje.getFullYear(), m = hoje.getMonth() + 1;
+  if (S.per.tipo === 'anterior') { m--; if (m === 0) { m = 12; y--; } }
+  if (S.per.tipo === 'livre') return { de: S.per.de, ate: S.per.ate };
+  return { mes: y + '-' + (m < 10 ? '0' : '') + m };
+}
+function carregar() {
+  var p = periodoAtual(); p.acao = 'p_dados';
+  return api(p).then(function (r) {
+    if (!r.ok) { alert(r.erro); return; }
+    if (r.parceiro.trocar_senha) { tela('telaSenha'); return; }
+    S.dados = r; desenhar();
+  });
+}
+function iniciar() { tela('telaApp'); carregar().then(function () { if (!localStorage.getItem('dgm_p_tour')) setTimeout(tourIniciar, 400); }); }
+
+function linkParceiro(canal) {
+  var base = CAPTURA || (S.dados && S.dados.url_captura) || '';
+  return base + (base.indexOf('?') >= 0 ? '&' : '?') + 'p=' + encodeURIComponent(S.dados.parceiro.codigo) + '&utm_source=parceiro&utm_medium=' + encodeURIComponent(canal) + '&utm_campaign=indicacoes';
+}
+
+function desenhar() {
+  var d = S.dados, r = d.resumo, g = d.regras;
+  $('hNome').textContent = d.parceiro.nome + (d.parceiro.empresa ? ' · ' + d.parceiro.empresa : '');
+  $('hCodigo').textContent = 'Código ' + d.parceiro.codigo;
+  $('kpis').innerHTML = [
+    ['Leads indicados', r.indicados], ['Leads válidos', r.validos], ['Qualificados', r.qualificados],
+    ['Contratos fechados', r.fechados], ['Comissões no período', brl(r.comissoes)], ['Gerado no período', brl(r.total), 'ouro']
+  ].map(function (k) { return '<div class="kpi ' + (k[2] || '') + '"><small>' + k[0] + '</small><b>' + k[1] + '</b></div>'; }).join('') +
+    (r.aguardando ? '<div class="kpi"><small>Aguardando confirmar</small><b>' + r.aguardando + '</b></div>' : '');
+  $('comoGanha').innerHTML = brl(g.lead) + ' por lead válido, mais ' + brl(g.qualif) + ' quando ele faz a call de diagnóstico com a DGM, e ' + g.pct + '% de cada parcela paga quando o lead fecha contrato.';
+  $('tbInd').innerHTML = d.lista.length ? d.lista.map(function (l) {
+    var cls = l.nivel === 'Descartado' ? 'no' : (l.etapa === 'Contrato fechado' || l.etapa.indexOf('Qualificado') === 0 ? 'ouro' : 'ok');
+    return '<tr><td>' + dataBR(l.data) + '</td><td>' + esc(l.nome) + '</td><td><span class="tag ' + cls + '">' + esc(l.etapa) + '</span>' + (l.motivo ? '<div class="mini">' + esc(l.motivo) + '</div>' : '') + '</td><td>' + brl(l.valor) + '</td></tr>';
+  }).join('') : '<tr><td colspan="4" class="vazio">Nenhuma indicação neste período.</td></tr>';
+  $('ctxExtrato').textContent = 'O mês fecha no último dia e o pagamento sai por Pix até o dia ' + g.dia_pagamento + ' do mês seguinte. Valores abaixo de ' + brl(g.minimo) + ' seguem para o próximo fechamento.';
+  var pagos = d.extrato.filter(function (x) { return x.status === 'Pago'; }).reduce(function (a, x) { return a + x.total; }, 0);
+  $('kpisExt').innerHTML = '<div class="kpi ouro"><small>A receber (meses fechados)</small><b>' + brl(d.a_receber_fechado) + '</b></div><div class="kpi"><small>Gerado no mês em aberto</small><b>' + brl(r.total) + '</b></div><div class="kpi"><small>Já recebido</small><b>' + brl(pagos) + '</b></div>';
+  $('tbExt').innerHTML = d.extrato.length ? d.extrato.map(function (x) {
+    var st = x.status === 'Pago' ? '<span class="tag ok">Pago em ' + dataBR(x.pago_em) + '</span>' + (x.comprovante ? '<div class="mini"><a href="' + esc(x.comprovante) + '" target="_blank" rel="noopener">comprovante</a></div>' : '') : '<span class="tag ouro">' + esc(x.status) + '</span>';
+    return '<tr><td>' + mes(x.mes) + '</td><td>' + x.validos + '</td><td>' + x.qualificados + '</td><td>' + brl(x.comissoes) + '</td><td><b>' + brl(x.total) + '</b>' + (x.saldo ? '<div class="mini">segue ' + brl(x.saldo) + '</div>' : '') + '</td><td>' + st + '</td></tr>';
+  }).join('') : '<tr><td colspan="6" class="vazio">O primeiro extrato aparece depois do fechamento do mês.</td></tr>';
+  desenharLink();
+  $('listaMat').innerHTML = d.materiais.length ? d.materiais.map(function (m) {
+    return '<div class="card"><b>' + esc(m.titulo) + '</b><div class="mat" style="margin-top:8px">' + esc(m.texto.replace(/\{link\}/g, linkParceiro('whatsapp'))) + '</div>' +
+      '<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btnp" data-copiar="' + esc(m.texto.replace(/\{link\}/g, linkParceiro('whatsapp'))) + '">Copiar texto</button>' +
+      (m.material ? '<a class="btnp" style="text-decoration:none" href="' + esc(m.material) + '" target="_blank" rel="noopener">Abrir material</a>' : '') + '</div></div>';
+  }).join('') : '<div class="card vazio">Os materiais de divulgação aparecem aqui em breve.</div>';
+  $('regrasTexto').innerHTML = '<ul style="margin:0;padding-left:18px">' +
+    '<li><b>Lead válido:</b> formulário completo, WhatsApp válido, autorização marcada, não é cliente atual da DGM e não entrou nos últimos ' + g.janela + ' dias. Vale ' + brl(g.lead) + '.</li>' +
+    '<li><b>Lead qualificado:</b> fez a call de diagnóstico com a DGM. Vale mais ' + brl(g.qualif) + '.</li>' +
+    '<li><b>Contrato fechado:</b> ' + g.pct + '% do valor do contrato, pago conforme as parcelas do cliente entram.</li>' +
+    '<li><b>Teto:</b> leads válidos e qualificados somam até ' + brl(g.teto) + ' por mês para cada parceiro; o que passar segue para o mês seguinte. Comissões ficam fora do teto.</li>' +
+    '<li><b>Pagamento:</b> o mês fecha no último dia e o Pix sai até o dia ' + g.dia_pagamento + '. Abaixo de ' + brl(g.minimo) + ', o saldo segue para o próximo fechamento.</li>' +
+    '<li><b>Atribuição:</b> o primeiro parceiro que trouxe o lead fica com ele por ' + g.janela + ' dias. O código fica guardado no navegador do lead por ' + g.dias_cookie + ' dias.</li>' +
+    '<li><b>Sem pagamento:</b> telefone inválido, lead duplicado, cliente atual da DGM, cadastro feito pelo próprio parceiro em nome dele, ou lead que pediu para não ser contatado.</li>' +
+    '</ul>';
+}
+
+function desenharLink() {
+  if (!S.dados) return;
+  var canal = $('canal').value, l = linkParceiro(canal);
+  $('meuLink').textContent = l;
+  $('compartilharZap').href = 'https://wa.me/?text=' + encodeURIComponent('Conheça a mentoria de marketplaces da DGM Consultoria. Faça o diagnóstico da sua conta por aqui: ' + l);
+  var zap = S.dados.whatsapp_dgm ? 'https://wa.me/' + S.dados.whatsapp_dgm + '?text=' + encodeURIComponent('Olá! Vim pela indicação ' + S.dados.parceiro.codigo + ' e quero saber mais sobre a mentoria.') : '';
+  $('zapDireto').textContent = zap || 'O WhatsApp da DGM aparece aqui em breve.';
+  $('copiarZap').classList.toggle('hidden', !zap);
+  try {
+    var qr = qrcode(0, 'M'); qr.addData(linkParceiro('qrcode') + '&o=qr'); qr.make();
+    $('qr').innerHTML = qr.createImgTag(6, 8);
+    $('baixarQr').href = $('qr').querySelector('img').src;
+  } catch (e) { $('qr').textContent = 'QR code indisponível.'; }
+}
+$('canal').onchange = desenharLink;
+function copiar(t, aviso) { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { if (aviso) { aviso.classList.remove('hidden'); setTimeout(function () { aviso.classList.add('hidden'); }, 2000); } }).catch(function () { prompt('Copie:', t); }); }
+$('copiarLink').onclick = function () { copiar($('meuLink').textContent, $('linkOk')); };
+$('copiarZap').onclick = function () { copiar($('zapDireto').textContent, $('linkOk')); };
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-copiar]'); if (b) { copiar(b.getAttribute('data-copiar')); b.textContent = 'Copiado'; } });
+
+$('fIndicar').onsubmit = function (e) {
+  e.preventDefault(); $('iErro').classList.add('hidden'); $('iBtn').disabled = true;
+  api({ acao: 'p_indicar', nome: $('iNome').value, whatsapp: $('iZap').value, empresa: $('iEmp').value, necessidade: $('iNec').value }).then(function (r) {
+    $('iBtn').disabled = false;
+    if (!r.ok) { $('iErro').textContent = r.erro; $('iErro').classList.remove('hidden'); return; }
+    var link = r.link || ((CAPTURA || S.dados.url_captura) + '?c=' + r.token);
+    $('iLink').textContent = link;
+    var num = $('iZap').value.replace(/\D/g, ''); if (num.length <= 11) num = '55' + num;
+    $('iZapEnviar').href = 'https://wa.me/' + num + '?text=' + encodeURIComponent(r.mensagem + link);
+    $('fIndicar').classList.add('hidden'); $('iOk').classList.remove('hidden');
+    carregar();
+  }).catch(function () { $('iBtn').disabled = false; });
+};
+$('iNova').onclick = function () { $('fIndicar').reset(); $('fIndicar').classList.remove('hidden'); $('iOk').classList.add('hidden'); };
+
+$('fTroca').onsubmit = function (e) {
+  e.preventDefault();
+  api({ acao: 'p_trocar_senha', atual: $('tAtual').value, nova: $('tNova').value }).then(function (r) {
+    var m = $('tMsg'); m.className = r.ok ? 'sucesso' : 'erro'; m.textContent = r.ok ? 'Senha trocada.' : r.erro; if (r.ok) $('fTroca').reset();
+  });
+};
+$('sair').onclick = function () { sair(false); };
+
+$('tabs').onclick = function (e) {
+  var b = e.target.closest('button'); if (!b) return; S.tab = b.dataset.t;
+  [].forEach.call($('tabs').children, function (x) { x.classList.toggle('on', x === b); });
+  [].forEach.call(document.querySelectorAll('section[data-s]'), function (s) { s.classList.toggle('hidden', s.dataset.s !== S.tab); });
+  $('periodo').classList.toggle('hidden', ['inicio', 'indicacoes'].indexOf(S.tab) < 0);
+};
+$('periodo').onclick = function (e) {
+  var b = e.target.closest('button[data-p]'); if (!b) return;
+  [].forEach.call(document.querySelectorAll('#periodo button[data-p]'), function (x) { x.classList.toggle('on', x === b); });
+  $('perLivre').classList.toggle('hidden', b.dataset.p !== 'livre');
+  if (b.dataset.p !== 'livre') { S.per = { tipo: b.dataset.p }; carregar(); }
+};
+$('pAplicar').onclick = function () { if ($('pDe').value && $('pAte').value) { S.per = { tipo: 'livre', de: $('pDe').value, ate: $('pAte').value }; carregar(); } };
+
+/* Tour guiado */
+var TOUR = [
+  ['inicio', 'Bem-vindo ao portal', 'Aqui você acompanha as suas indicações e quanto tem para receber da DGM. Escolha o período no alto: mês atual, mês anterior ou datas livres.'],
+  ['link', 'Meu link', 'Copie o seu link ou baixe o QR code. Todo lead que chegar por eles fica marcado com o seu código.'],
+  ['indicar', 'Indicar agora', 'Conhece alguém? Cadastre aqui e mande o link de confirmação. A indicação conta quando ele confirma o interesse.'],
+  ['indicacoes', 'Minhas indicações', 'Veja a etapa de cada lead que você indicou e o valor que ele já gerou.'],
+  ['extrato', 'Extrato', 'Os valores de cada mês, o que está aberto e o que já foi pago, com o comprovante.'],
+  ['regras', 'Regras', 'Valores, critérios, tetos e prazos do programa.']
+];
+var tourI = 0;
+function tourMostrar() {
+  var t = TOUR[tourI];
+  document.querySelector('#tabs button[data-t="' + t[0] + '"]').click();
+  [].forEach.call(document.querySelectorAll('.destaque'), function (x) { x.classList.remove('destaque'); });
+  document.querySelector('#tabs button[data-t="' + t[0] + '"]').classList.add('destaque');
+  $('tourT').textContent = t[1]; $('tourX').textContent = t[2]; $('tourN').textContent = (tourI + 1) + ' de ' + TOUR.length;
+  $('tourProx').textContent = tourI === TOUR.length - 1 ? 'Concluir' : 'Próximo';
+}
+function tourIniciar() { tourI = 0; $('tour').classList.remove('hidden'); tourMostrar(); }
+function tourFim() { $('tour').classList.add('hidden'); localStorage.setItem('dgm_p_tour', '1'); [].forEach.call(document.querySelectorAll('.destaque'), function (x) { x.classList.remove('destaque'); }); document.querySelector('#tabs button[data-t="inicio"]').click(); }
+$('tourProx').onclick = function () { if (tourI < TOUR.length - 1) { tourI++; tourMostrar(); } else tourFim(); };
+$('tourPular').onclick = tourFim;
+$('verTour').onclick = tourIniciar;
+
+/* Instalação */
+var promptInstalar = null;
+window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); promptInstalar = e; $('btnInstalar').classList.remove('hidden'); });
+$('btnInstalar').onclick = function () { if (promptInstalar) { promptInstalar.prompt(); promptInstalar = null; $('btnInstalar').classList.add('hidden'); } };
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+
+if (S.token) iniciar(); else tela('telaLogin');
+</script>
+</body>
+</html>

@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b2448">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest-consultor.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Painel de indicações · DGM</title>
+<style>
+:root{--bg:#0b2448;--panel:#11335f;--panel2:#16406f;--line:#24548a;--text:#f3f6fb;--muted:#b4c3d8;--blue:#3a9ad9;--gold:#d4af37;--gold2:#f0c94a;--ink:#141008;--pos:#6fe0a0;--neg:#ff9a9a}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.45}
+a{color:var(--gold2)}
+.hidden{display:none!important}
+.wrap{max-width:1200px;margin:0 auto;padding:0 14px 90px}
+header{display:flex;align-items:center;gap:12px;padding:16px 14px 6px;max-width:1200px;margin:0 auto;flex-wrap:wrap}
+header img{height:34px}
+header h1{font-size:18px;margin:0;color:var(--text)}
+header .dir{margin-left:auto;display:flex;gap:8px;align-items:center}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;max-width:1200px;margin:0 auto;scrollbar-width:none}
+.tabs button{flex:0 0 auto;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;position:relative}
+.tabs button.on{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:700}
+.tabs .bolha{background:#c0392b;color:#fff;border-radius:999px;font-size:11px;padding:1px 6px;margin-left:6px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.ctx{background:var(--panel2);border-left:4px solid var(--gold);border-radius:8px;padding:12px 14px;font-size:14px;margin:12px 0;color:var(--text)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:860px){.kpis{grid-template-columns:1fr 1fr}}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi small{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+.kpi b{font-size:24px;display:block;margin-top:2px}
+.kpi span{font-size:12px;color:var(--muted)}
+.kpi.ouro{border-color:var(--gold)} .kpi.ouro b{color:var(--gold2)}
+.per{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.per button,.btnp{background:transparent;color:var(--gold2);border:1px solid var(--gold);border-radius:10px;padding:7px 12px;font-size:14px;cursor:pointer;text-decoration:none;display:inline-block}
+.per button.on{background:var(--gold);color:var(--ink);font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:var(--ink);border:0;border-radius:12px;padding:11px 16px;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--gold2)} .btn:disabled{opacity:.6}
+.btn.w{width:100%}
+.btn.peq{padding:6px 10px;font-size:13px;border-radius:9px}
+.btn.verm{background:#b8434f;color:#fff}
+input,select,textarea{width:100%;background:#0d2a52;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 11px;font-size:15px;font-family:inherit}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+label{display:block;font-size:13px;margin:10px 0 4px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);padding:8px 6px;font-size:12px;text-transform:uppercase;white-space:nowrap}
+td{border-bottom:1px solid rgba(36,84,138,.6);padding:8px 6px;color:var(--text);vertical-align:top}
+tr.clic{cursor:pointer} tr.clic:hover td{background:rgba(22,64,111,.6)}
+.tag{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;background:var(--panel2);border:1px solid var(--line);color:var(--text);white-space:nowrap}
+.tag.ok{border-color:#2f7d55;color:var(--pos)} .tag.no{border-color:#7a2a3a;color:var(--neg)} .tag.ouro{border-color:var(--gold);color:var(--gold2)}
+.erro{background:#3b1620;border:1px solid #7a2a3a;color:#ffd5dc;border-radius:10px;padding:10px 12px;margin-top:10px}
+.sucesso{background:#123b2a;border:1px solid #2f7d55;color:#d9ffe9;border-radius:10px;padding:10px 12px;margin-top:10px}
+.login{max-width:420px;margin:40px auto;padding:0 14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px} .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.mini{font-size:13px;color:var(--muted)}
+.vazio{color:var(--muted);text-align:center;padding:18px}
+.funil{display:grid;grid-template-columns:repeat(9,1fr);gap:6px}
+@media(max-width:900px){.funil{grid-template-columns:repeat(3,1fr)}}
+.funil div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;cursor:pointer}
+.funil b{display:block;font-size:22px;color:var(--gold2)} .funil small{font-size:12px;color:var(--text)}
+.barra{height:10px;background:#0d2a52;border-radius:6px;overflow:hidden;border:1px solid var(--line)} .barra i{display:block;height:100%;background:var(--gold)}
+.gaveta{position:fixed;inset:0;background:rgba(4,12,26,.7);z-index:40;display:flex;justify-content:flex-end}
+.gaveta .corpo{background:var(--bg);border-left:1px solid var(--gold);width:min(560px,100%);height:100%;overflow-y:auto;padding:18px}
+.msgzap{white-space:pre-wrap;background:#0d2a52;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px;margin:8px 0}
+.tour{position:fixed;inset:0;background:rgba(4,12,26,.78);z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:18px}
+.tour .caixa{background:var(--panel);border:1px solid var(--gold);border-radius:16px;max-width:500px;width:100%;padding:18px;margin-bottom:20px}
+.tour h3{margin:0 0 6px;color:var(--gold2)}
+.tour .acoes{display:flex;gap:8px;justify-content:space-between;margin-top:14px;align-items:center}
+.destaque{box-shadow:0 0 0 3px var(--gold2)!important}
+.filtros{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:8px}
+@media(max-width:760px){.filtros{grid-template-columns:1fr 1fr}}
+#qrP{background:#fff;padding:10px;border-radius:10px;display:inline-block}
+</style>
+</head>
+<body>
+
+<div id="telaLogin" class="login hidden">
+ <img src="logo.png" alt="DGM Consultoria em Marketplaces" style="height:40px">
+ <h2 style="margin:18px 0 4px">Painel de indicações</h2>
+ <p class="mini">Acesso do consultor.</p>
+ <form id="fLogin">
+  <label for="ls">Senha</label><input id="ls" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+  <div id="lErro" class="erro hidden"></div>
+  <button class="btn w" style="margin-top:14px">Entrar</button>
+ </form>
+ <p class="mini" style="margin-top:14px"><a href="#" id="esqueci">Esqueci a senha</a></p>
+</div>
+
+<div id="telaCriar" class="login hidden">
+ <img src="logo.png" alt="DGM" style="height:40px">
+ <h2 style="margin:18px 0 4px">Primeiro acesso</h2>
+ <div class="ctx">Para criar a sua senha, envio um código de 6 números para o Gmail da DGM. O código vale por 15 minutos.</div>
+ <button class="btn w" id="enviarCod">Enviar código para o Gmail da DGM</button>
+ <form id="fCriar" class="hidden">
+  <label for="cCod">Código recebido</label><input id="cCod" inputmode="numeric" maxlength="6" required>
+  <label for="cSenha">Sua senha</label><input id="cSenha" type="text" autocomplete="off" required>
+  <button class="btn w" style="margin-top:14px">Salvar e entrar</button>
+ </form>
+ <div id="cMsg" class="hidden"></div>
+ <p class="mini" style="margin-top:14px"><a href="#" id="voltarLogin" class="hidden">Voltar para o login</a></p>
+</div>
+
+<div id="telaApp" class="hidden">
+ <header>
+  <img src="logo.png" alt="DGM Consultoria em Marketplaces">
+  <h1 id="titulo">Painel de indicações</h1>
+  <div class="dir"><button class="btnp" id="atualizar">Atualizar</button><button class="btnp" id="verTour">Tour</button></div>
+ </header>
+ <nav class="tabs" id="tabs">
+  <button data-t="geral" class="on">Visão geral</button>
+  <button data-t="conferencia">Conferência<span class="bolha hidden" id="bConf"></span></button>
+  <button data-t="funil">Funil de leads</button>
+  <button data-t="inbound">Inbound hoje<span class="bolha hidden" id="bInb"></span></button>
+  <button data-t="parceiros">Parceiros</button>
+  <button data-t="fechamento">Fechamento do mês</button>
+  <button data-t="conteudos">Conteúdos</button>
+  <button data-t="config">Configurações</button>
+ </nav>
+ <main class="wrap">
+  <div class="per" id="periodo" style="margin-bottom:6px">
+   <button data-p="atual" class="on">Mês atual</button><button data-p="anterior">Mês anterior</button><button data-p="livre">Escolher datas</button>
+   <span id="perLivre" class="hidden" style="display:flex;gap:6px;align-items:center"><input type="date" id="pDe" style="width:auto"> a <input type="date" id="pAte" style="width:auto"> <button id="pAplicar">Ver</button></span>
+  </div>
+  <div id="avisoFechado" class="ctx hidden"></div>
+
+  <section data-s="geral">
+   <div class="ctx">Tudo o que entrou, qualificou, fechou e custou no período. O custo por lead compara o que foi gerado aos parceiros com o custo do tráfego pago (cerca de R$ 28 por lead no seu histórico).</div>
+   <div class="kpis" id="kpis"></div>
+   <div class="card"><b>Orçamento do mês</b><div class="mini" id="orcTxt" style="margin:6px 0"></div><div class="barra"><i id="orcBar" style="width:0"></i></div></div>
+   <div class="card"><b>Funil (todos os leads ativos)</b><div class="funil" id="funil" style="margin-top:10px"></div></div>
+   <div class="card" style="overflow-x:auto"><b>Por parceiro no período</b>
+    <table style="margin-top:8px"><thead><tr><th>Parceiro</th><th>Indicados</th><th>Válidos</th><th>Qualif.</th><th>Fechados</th><th>Gasto</th><th>Comissões</th><th>Último acesso</th></tr></thead><tbody id="tbPorP"></tbody></table>
+   </div>
+  </section>
+
+  <section data-s="conferencia" class="hidden">
+   <div class="ctx">Leads que passaram na conferência automática e ainda não foram revisados por você. Aprove ou descarte com o motivo antes do fechamento do mês. Duplicados e clientes atuais já entram descartados.</div>
+   <div id="listaConf"></div>
+  </section>
+
+  <section data-s="funil" class="hidden">
+   <div class="ctx">Todos os leads. Toque em um lead para mudar a etapa, marcar a call feita, registrar a proposta, o contrato e as parcelas. Marcar "Call feita" qualifica o lead e gera o valor de fundo ao parceiro.</div>
+   <div class="card">
+    <div class="filtros">
+     <input id="fBusca" placeholder="Buscar nome, empresa ou telefone">
+     <select id="fEtapa"><option value="">Todas as etapas</option></select>
+     <select id="fNivel"><option value="">Todos os níveis</option><option>Válido</option><option>Qualificado</option><option>Fechado</option><option>Orgânico</option><option>Descartado</option><option>Aguardando confirmação</option></select>
+     <select id="fParc"><option value="">Todos os parceiros</option></select>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn peq" id="novoLead">Registrar lead do WhatsApp</button><span class="mini" id="contLeads"></span></div>
+   </div>
+   <div class="card" style="overflow-x:auto"><table><thead><tr><th>Data</th><th>Lead</th><th>Parceiro</th><th>Etapa</th><th>Nível</th><th>Faixa</th></tr></thead><tbody id="tbLeads"></tbody></table></div>
+  </section>
+
+  <section data-s="inbound" class="hidden">
+   <div class="ctx">Quem está no dia de receber a próxima mensagem da sequência. Toque em "Abrir no WhatsApp", envie pelo WhatsApp Business e marque como enviada. Quem pedir para parar sai da sequência.</div>
+   <div id="listaInb"></div>
+  </section>
+
+  <section data-s="parceiros" class="hidden">
+   <div class="ctx">Cadastro dos parceiros. Cada parceiro recebe código, usuário e uma senha inicial de 6 números, que ele troca no primeiro acesso. A chave Pix e os documentos ficam só aqui, fora do portal.</div>
+   <button class="btn" id="novoParc">Novo parceiro</button>
+   <div class="card" style="overflow-x:auto"><table><thead><tr><th>Código</th><th>Nome</th><th>Tipo</th><th>Usuário</th><th>Situação</th><th>Senha inicial</th></tr></thead><tbody id="tbParc"></tbody></table></div>
+  </section>
+
+  <section data-s="fechamento" class="hidden">
+   <div class="ctx" id="ctxFech">O mês fecha sozinho no dia 1, às 6h, e você recebe o resumo por e-mail. Aqui você gera de novo um fechamento, marca os pagamentos e registra as parcelas pagas pelos clientes (que geram as comissões).</div>
+   <div class="card">
+    <div class="grid3">
+     <div><label for="mesFech">Mês</label><input type="month" id="mesFech"></div>
+     <div style="display:flex;align-items:flex-end"><button class="btn w" id="fecharMes">Gerar fechamento do mês</button></div>
+    </div>
+    <div id="fechMsg" class="hidden"></div>
+   </div>
+   <div class="card" style="overflow-x:auto"><b>Extrato</b>
+    <table style="margin-top:8px"><thead><tr><th>Mês</th><th>Parceiro</th><th>Válidos</th><th>Qualif.</th><th>Base</th><th>Comissões</th><th>A pagar</th><th>Segue</th><th>Situação</th><th></th></tr></thead><tbody id="tbExt"></tbody></table>
+   </div>
+   <div class="card" style="overflow-x:auto"><b>Parcelas recebidas dos clientes</b>
+    <table style="margin-top:8px"><thead><tr><th>Data</th><th>Lead</th><th>Parceiro</th><th>Parcela</th><th>Valor</th><th>Comissão</th></tr></thead><tbody id="tbParcelas"></tbody></table>
+   </div>
+  </section>
+
+  <section data-s="conteudos" class="hidden">
+   <div class="ctx">Mensagens da sequência de inbound (dia contado a partir da entrada do lead) e materiais de divulgação dos parceiros (etapa "Parceiro"). Use {nome}, {parceiro} e {agenda} nas mensagens, e {link} nos materiais.</div>
+   <button class="btn" id="novoCont">Nova mensagem</button>
+   <div id="listaCont"></div>
+  </section>
+
+  <section data-s="config" class="hidden">
+   <div class="ctx">Valores, tetos e prazos do programa. Cada mudança grava a data de vigência na planilha. Deixe "Liberar avisos aos parceiros" e "Captação aberta" em NAO até abrir o piloto.</div>
+   <div class="card"><div class="grid2" id="regras"></div><button class="btn" id="salvarRegras" style="margin-top:14px">Salvar configurações</button><div id="rMsg" class="hidden"></div></div>
+   <div class="card"><b>Planilha</b><p class="mini">Todos os dados ficam na planilha da DGM.</p><a class="btnp" id="linkPlanilha" target="_blank" rel="noopener">Abrir a planilha</a></div>
+   <div class="card"><b>Últimos acessos ao portal</b><div id="acessos" class="mini" style="margin-top:6px"></div></div>
+   <div class="card"><b>Instalar no celular</b><p class="mini">No Android, abra no Chrome, toque nos três pontinhos e em "Instalar app".</p><button class="btn hidden" id="btnInstalar">Instalar o painel</button></div>
+   <button class="btnp" id="sair">Sair</button>
+  </section>
+ </main>
+</div>
+
+<div id="gaveta" class="gaveta hidden"><div class="corpo" id="gavetaCorpo"></div></div>
+<div id="tour" class="tour hidden"><div class="caixa"><h3 id="tourT"></h3><div id="tourX"></div><div class="acoes"><span class="mini" id="tourN"></span><span><button class="btnp" id="tourPular">Pular</button> <button class="btn" id="tourProx">Próximo</button></span></div></div></div>
+
+<script src="qrcode.min.js"></script>
+<script>
+var API = 'https://script.google.com/macros/s/AKfycbxUjzBid13RlUipSQjLCLxAPFlhiowGz-ZummpuHcYZ0KdnOWniQ3xsS5LJRzD0Nc8_/exec';
+var CAPTURA = 'https://digitalmarketingconsultoria-source.github.io/indicacoes-dgm/';
+var S = { token: localStorage.getItem('dgm_c_tok') || '', d: null, per: { tipo: 'atual' }, tab: 'geral' };
+var $ = function (id) { return document.getElementById(id); };
+function brl(v) { return 'R$ ' + (Math.round((+v || 0) * 100) / 100).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+function n(v) { var s = String(v == null ? '' : v).replace(/[R$\s]/g, ''); if (s.indexOf(',') >= 0) s = s.replace(/\./g, '').replace(',', '.'); return parseFloat(s) || 0; }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function dataBR(d) { return d ? d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4) + (d.length > 10 ? ' ' + d.slice(11, 16) : '') : ''; }
+function mesBR(m) { var x = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez']; return x[parseInt(m.slice(5, 7), 10) - 1] + '/' + m.slice(0, 4); }
+function pct(v) { return Math.round(v * 100) + '%'; }
+function post(d) { return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) }).then(function (r) { return r.json(); }); }
+function api(d) { d.token = S.token; return post(d).then(function (r) { if (r.sessao === false) { sair(true); throw new Error(r.erro); } return r; }); }
+function tela(id) { ['telaLogin', 'telaCriar', 'telaApp'].forEach(function (t) { $(t).classList.toggle('hidden', t !== id); }); }
+function sair(sil) { if (!sil && S.token) api({ acao: 'c_sair' }).catch(function () {}); S.token = ''; localStorage.removeItem('dgm_c_tok'); abrirLogin(); }
+function msg(el, ok, t) { el.className = ok ? 'sucesso' : 'erro'; el.textContent = t; }
+
+function abrirLogin() {
+  post({ acao: 'c_status' }).then(function (r) { if (r.ok && !r.tem_senha) tela('telaCriar'); else tela('telaLogin'); }).catch(function () { tela('telaLogin'); });
+}
+$('fLogin').onsubmit = function (e) {
+  e.preventDefault(); $('lErro').classList.add('hidden');
+  post({ acao: 'c_login', senha: $('ls').value }).then(function (r) {
+    if (!r.ok) { $('lErro').textContent = r.erro; $('lErro').classList.remove('hidden'); return; }
+    S.token = r.token; localStorage.setItem('dgm_c_tok', r.token); $('ls').value = ''; iniciar();
+  });
+};
+$('esqueci').onclick = function (e) { e.preventDefault(); tela('telaCriar'); $('voltarLogin').classList.remove('hidden'); };
+$('voltarLogin').onclick = function (e) { e.preventDefault(); tela('telaLogin'); };
+$('enviarCod').onclick = function () {
+  this.disabled = true;
+  post({ acao: 'c_codigo' }).then(function (r) {
+    $('enviarCod').disabled = false;
+    if (!r.ok) return msg($('cMsg'), false, r.erro);
+    msg($('cMsg'), true, 'Código enviado para o Gmail da DGM.'); $('fCriar').classList.remove('hidden');
+  });
+};
+$('fCriar').onsubmit = function (e) {
+  e.preventDefault();
+  post({ acao: 'c_definir_senha', codigo: $('cCod').value, senha: $('cSenha').value }).then(function (r) {
+    if (!r.ok) return msg($('cMsg'), false, r.erro);
+    S.token = r.token; localStorage.setItem('dgm_c_tok', r.token); $('cSenha').value = ''; iniciar();
+  });
+};
+
+function periodo() {
+  var h = new Date(), y = h.getFullYear(), m = h.getMonth() + 1;
+  if (S.per.tipo === 'anterior') { m--; if (!m) { m = 12; y--; } }
+  if (S.per.tipo === 'livre') return { de: S.per.de, ate: S.per.ate };
+  return { mes: y + '-' + (m < 10 ? '0' : '') + m };
+}
+function carregar() {
+  var p = periodo(); p.acao = 'c_dados';
+  $('atualizar').textContent = 'Atualizando...';
+  return api(p).then(function (r) { $('atualizar').textContent = 'Atualizar'; if (!r.ok) { alert(r.erro); return; } S.d = r; desenhar(); })
+    .catch(function () { $('atualizar').textContent = 'Atualizar'; });
+}
+function iniciar() { tela('telaApp'); carregar().then(function () { if (!localStorage.getItem('dgm_c_tour')) setTimeout(tourIniciar, 400); }); }
+
+function desenhar() {
+  var d = S.d, r = d.resumo, g = d.regras;
+  $('titulo').textContent = 'Painel de indicações · ' + (g.nome_programa || 'DGM');
+  var fechado = String(g.captacao_aberta).toUpperCase() !== 'SIM';
+  $('avisoFechado').classList.toggle('hidden', !fechado);
+  $('avisoFechado').textContent = 'A captação está fechada: a página e o portal ainda não recebem parceiros. Parceiros do tipo "Teste" funcionam para você testar.';
+  $('kpis').innerHTML = [
+    ['Leads no período', r.leads, r.organicos + ' orgânicos · ' + r.descartados + ' descartados'],
+    ['Leads válidos', r.validos, ''], ['Qualificados', r.qualificados, pct(r.taxa_q) + ' dos válidos'],
+    ['Contratos fechados', r.fechados, pct(r.taxa_f) + ' dos qualificados'],
+    ['Gasto com parceiros', brl(r.gasto), 'teto ' + brl(n(g.teto_geral))],
+    ['Custo por lead válido', brl(r.cpl), 'tráfego pago: ' + brl(r.cpl_trafego), 'ouro'],
+    ['Leads pelo mesmo valor', r.cpl ? (r.cpl_trafego / r.cpl).toFixed(1).replace('.', ',') + 'x' : '-', 'comparado ao tráfego pago'],
+    ['Comissões no período', brl(d.parceiros.reduce(function (a, p) { return a + p.comissoes; }, 0)), 'fora do teto']
+  ].map(function (k) { return '<div class="kpi ' + (k[3] || '') + '"><small>' + k[0] + '</small><b>' + k[1] + '</b><span>' + k[2] + '</span></div>'; }).join('');
+  var teto = n(g.teto_geral) || 500, usado = Math.min(100, r.gasto / teto * 100);
+  $('orcTxt').textContent = brl(r.gasto) + ' de ' + brl(teto) + ' usados no período (' + Math.round(usado) + '%). Teto por parceiro: ' + brl(n(g.teto_parceiro)) + '.';
+  $('orcBar').style.width = usado + '%';
+  $('funil').innerHTML = d.etapas.map(function (e) { return '<div data-etapa="' + esc(e) + '"><b>' + (d.funil[e] || 0) + '</b><small>' + esc(e) + '</small></div>'; }).join('');
+  $('tbPorP').innerHTML = d.parceiros.length ? d.parceiros.map(function (p) {
+    return '<tr><td><b>' + esc(p.nome) + '</b><div class="mini">' + esc(p.codigo) + (p.status === 'Pausado' ? ' · pausado' : '') + '</div></td><td>' + p.indicados + '</td><td>' + p.validos + '</td><td>' + p.qualificados + '</td><td>' + p.fechados + '</td><td>' + brl(p.gasto) + '</td><td>' + brl(p.comissoes) + '</td><td class="mini">' + (dataBR(p.ultimo_acesso) || '-') + '</td></tr>';
+  }).join('') : '<tr><td colspan="8" class="vazio">Nenhum parceiro cadastrado ainda.</td></tr>';
+  // conferência
+  $('bConf').textContent = d.fila.length; $('bConf').classList.toggle('hidden', !d.fila.length);
+  $('listaConf').innerHTML = d.fila.length ? d.fila.map(function (l) {
+    return '<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><div><b>' + esc(l.nome) + '</b> ' + (l.empresa ? '· ' + esc(l.empresa) : '') + '<div class="mini">' + dataBR(l.data_hora) + ' · ' + esc(l.parceiro_nome) + ' · ' + esc(l.origem) + (l.utm_medium ? ' · ' + esc(l.utm_medium) : '') + '</div><div class="mini">WhatsApp ' + esc(l.whatsapp) + (l.email ? ' · ' + esc(l.email) : '') + ' · ' + esc(l.faixa_faturamento || 'faixa não informada') + '</div>' + (l.necessidade ? '<div style="margin-top:6px">' + esc(l.necessidade) + '</div>' : '') + '</div>' +
+      '<div style="display:flex;gap:6px;align-items:flex-start;flex-wrap:wrap"><button class="btn peq" data-aprovar="' + l.id + '">Aprovar</button><select data-descartar="' + l.id + '" style="width:auto"><option value="">Descartar por...</option><option>Telefone inválido</option><option>Lead duplicado</option><option>Cliente atual da DGM</option><option>Cadastro feito pelo próprio parceiro</option><option>Pediu para não ser contatado</option></select></div></div></div>';
+  }).join('') : '<div class="card vazio">Nada para conferir agora.</div>';
+  // filtros
+  if ($('fEtapa').options.length === 1) d.etapas.forEach(function (e) { $('fEtapa').add(new Option(e, e)); });
+  var atualP = $('fParc').value; $('fParc').innerHTML = '<option value="">Todos os parceiros</option><option value="-">Orgânico</option>' + d.parceiros.map(function (p) { return '<option value="' + esc(p.codigo) + '">' + esc(p.nome) + '</option>'; }).join(''); $('fParc').value = atualP;
+  desenharLeads();
+  // inbound
+  $('bInb').textContent = d.inbound.length; $('bInb').classList.toggle('hidden', !d.inbound.length);
+  $('listaInb').innerHTML = d.inbound.length ? d.inbound.map(function (x) {
+    var num = x.whatsapp.length <= 11 ? '55' + x.whatsapp : x.whatsapp;
+    return '<div class="card"><b>' + esc(x.nome) + '</b> <span class="tag ouro">Dia ' + x.dia + ' · ' + esc(x.titulo) + '</span>' + (x.atraso > 0 ? ' <span class="tag no">' + x.atraso + ' dia(s) de atraso</span>' : '') +
+      '<div class="msgzap">' + esc(x.texto) + '</div>' + (x.material ? '<div class="mini">Material: <a href="' + esc(x.material) + '" target="_blank" rel="noopener">' + esc(x.material) + '</a></div>' : '') +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><a class="btn peq" target="_blank" rel="noopener" href="https://wa.me/' + num + '?text=' + encodeURIComponent(x.texto) + '">Abrir no WhatsApp</a>' +
+      '<button class="btnp" data-enviado="' + x.id + '" data-dia="' + x.dia + '" data-titulo="' + esc(x.titulo) + '">Marcar como enviada</button><button class="btnp" data-parar="' + x.id + '">Parou de receber</button><button class="btnp" data-abrir="' + x.id + '">Ver lead</button></div></div>';
+  }).join('') : '<div class="card vazio">Nenhuma mensagem para hoje.</div>';
+  // parceiros
+  $('tbParc').innerHTML = d.parceiros.length ? d.parceiros.map(function (p) {
+    return '<tr class="clic" data-parc="' + esc(p.codigo) + '"><td>' + esc(p.codigo) + '</td><td><b>' + esc(p.nome) + '</b><div class="mini">' + esc(p.empresa) + '</div></td><td>' + esc(p.tipo) + '</td><td>' + esc(p.usuario) + '</td><td><span class="tag ' + (p.status === 'Ativo' ? 'ok' : 'no') + '">' + esc(p.status) + '</span></td><td>' + (p.trocar_senha === 'SIM' && p.senha_inicial ? '<b>' + esc(p.senha_inicial) + '</b>' : '<span class="mini">trocada</span>') + '</td></tr>';
+  }).join('') : '<tr><td colspan="6" class="vazio">Cadastre o primeiro parceiro do piloto.</td></tr>';
+  // fechamento
+  if (!$('mesFech').value) { var h = new Date(); h.setDate(0); $('mesFech').value = h.toISOString().slice(0, 7); }
+  $('tbExt').innerHTML = d.extrato.length ? d.extrato.map(function (x) {
+    return '<tr><td>' + mesBR(x.mes) + '</td><td>' + esc(x.nome) + '</td><td>' + x.leads_validos + '</td><td>' + x.qualificados + '</td><td>' + brl(x.valor_base_pago) + (x.teto_aplicado ? '<div class="mini">teto ' + esc(x.teto_aplicado.toLowerCase()) + '</div>' : '') + '</td><td>' + brl(x.comissoes) + '</td><td><b>' + brl(x.total_pagar) + '</b></td><td>' + brl(n(x.saldo_proximo) + n(x.saldo_comissao_proximo)) + '</td><td><span class="tag ' + (x.status === 'Pago' ? 'ok' : 'ouro') + '">' + esc(x.status) + '</span>' + (x.data_pagamento ? '<div class="mini">' + dataBR(x.data_pagamento) + '</div>' : '') + '</td><td>' + (x.status === 'Aberto' && n(x.total_pagar) > 0 ? '<button class="btn peq" data-pagar="' + x.linha + '" data-valor="' + x.total_pagar + '" data-nome="' + esc(x.nome) + '">Marcar pago</button>' : '') + '</td></tr>';
+  }).join('') : '<tr><td colspan="10" class="vazio">Nenhum fechamento ainda.</td></tr>';
+  var mapaL = {}; d.leads.forEach(function (l) { mapaL[l.id] = l; });
+  $('tbParcelas').innerHTML = d.parcelas.length ? d.parcelas.map(function (x) { return '<tr><td>' + dataBR(x.data_recebida) + '</td><td>' + esc(mapaL[x.lead_id] ? mapaL[x.lead_id].nome : x.lead_id) + '</td><td>' + esc(x.codigo_parceiro || '-') + '</td><td>' + x.numero + 'ª</td><td>' + brl(x.valor_recebido) + '</td><td>' + brl(x.comissao) + '</td></tr>'; }).join('') : '<tr><td colspan="6" class="vazio">Nenhuma parcela registrada.</td></tr>';
+  // conteúdos
+  $('listaCont').innerHTML = d.conteudos.slice().sort(function (a, b) { return (a.etapa === 'Parceiro') - (b.etapa === 'Parceiro') || n(a.dia) - n(b.dia); }).map(function (c) {
+    return '<div class="card"><b>' + (c.etapa === 'Parceiro' ? 'Material do parceiro' : 'Dia ' + esc(c.dia)) + ' · ' + esc(c.titulo) + '</b> <span class="tag">' + esc(c.etapa) + '</span><div class="msgzap">' + esc(c.texto) + '</div>' + (c.material ? '<div class="mini">Material: ' + esc(c.material) + '</div>' : '') + '<button class="btnp" data-cont="' + c.linha + '">Editar</button></div>';
+  }).join('');
+  // regras
+  var campos = [['nome_programa', 'Nome do programa'], ['valor_lead', 'R$ por lead válido'], ['valor_qualificado', 'R$ a mais por qualificado'], ['pct_comissao', '% de comissão no fechamento'],
+    ['teto_geral', 'Teto geral por mês (R$)'], ['teto_parceiro', 'Teto por parceiro (R$)'], ['minimo_pagamento', 'Mínimo para pagar (R$)'], ['dia_pagamento', 'Dia do pagamento'],
+    ['janela_duplicidade', 'Janela de duplicidade (dias)'], ['dias_cookie', 'Código guardado no navegador (dias)'], ['whatsapp_dgm', 'WhatsApp da DGM (55 + DDD + número)'], ['link_agenda', 'Link da agenda para a call'],
+    ['email_consultor', 'E-mail dos avisos (vazio = Gmail da DGM)'], ['aviso_acesso_parceiro', 'Aviso de acesso do parceiro (cada ou resumo)'], ['faixa_qualificada', 'Faixas de fundo de funil (separe com |)'],
+    ['url_captura', 'Endereço da página de captura'], ['url_portal', 'Endereço do portal do parceiro'], ['avisos_parceiros', 'Liberar avisos aos parceiros (SIM ou NAO)'], ['captacao_aberta', 'Captação aberta (SIM ou NAO)'],
+    ['consentimento_versao', 'Versão do texto de consentimento'], ['consentimento_texto', 'Texto de consentimento'], ['dias_guardar_perdido', 'Dias para guardar lead perdido']];
+  $('regras').innerHTML = campos.map(function (c) { var v = g[c[0]] == null ? '' : g[c[0]]; return '<div' + (c[0] === 'consentimento_texto' ? ' style="grid-column:1/-1"' : '') + '><label for="r_' + c[0] + '">' + c[1] + '</label>' + (c[0] === 'consentimento_texto' ? '<textarea id="r_' + c[0] + '" rows="3">' + esc(v) + '</textarea>' : '<input id="r_' + c[0] + '" value="' + esc(v) + '">') + '</div>'; }).join('');
+  $('linkPlanilha').href = d.planilha;
+  $('acessos').innerHTML = d.acessos.length ? d.acessos.map(function (a) { return dataBR(a.data_hora) + ' · ' + esc(a.quem); }).join('<br>') : 'Nenhum acesso ainda.';
+}
+
+function desenharLeads() {
+  var d = S.d, b = $('fBusca').value.toLowerCase(), e = $('fEtapa').value, nv = $('fNivel').value, p = $('fParc').value;
+  var ls = d.leads.filter(function (l) {
+    if (e && l.etapa !== e) return false; if (nv && l.nivel !== nv) return false;
+    if (p === '-' && l.codigo_parceiro) return false; if (p && p !== '-' && l.codigo_parceiro !== p) return false;
+    if (b && (l.nome + ' ' + l.empresa + ' ' + l.whatsapp + ' ' + l.email).toLowerCase().indexOf(b) < 0) return false;
+    return true;
+  });
+  $('contLeads').textContent = ls.length + ' lead(s)';
+  $('tbLeads').innerHTML = ls.length ? ls.slice(0, 300).map(function (l) {
+    var c = l.nivel === 'Descartado' ? 'no' : (l.nivel === 'Fechado' || l.nivel === 'Qualificado' ? 'ouro' : 'ok');
+    return '<tr class="clic" data-abrir="' + l.id + '"><td class="mini">' + dataBR(l.data_hora) + '</td><td><b>' + esc(l.nome) + '</b><div class="mini">' + esc(l.empresa) + '</div></td><td>' + esc(l.parceiro_nome) + '</td><td>' + esc(l.etapa) + '</td><td><span class="tag ' + c + '">' + esc(l.nivel) + '</span></td><td class="mini">' + esc(l.faixa_faturamento) + '</td></tr>';
+  }).join('') : '<tr><td colspan="6" class="vazio">Nenhum lead com esses filtros.</td></tr>';
+}
+['fBusca', 'fEtapa', 'fNivel', 'fParc'].forEach(function (id) { $(id).addEventListener('input', desenharLeads); });
+
+function gaveta(html) { $('gavetaCorpo').innerHTML = html; $('gaveta').classList.remove('hidden'); }
+function fecharGaveta() { $('gaveta').classList.add('hidden'); }
+$('gaveta').addEventListener('click', function (e) { if (e.target === $('gaveta')) fecharGaveta(); });
+
+function abrirLead(id) {
+  var l = S.d.leads.filter(function (x) { return x.id === id; })[0]; if (!l) return;
+  var num = l.whatsapp && l.whatsapp.length <= 11 ? '55' + l.whatsapp : l.whatsapp;
+  var opsEt = S.d.etapas.map(function (e) { return '<option' + (e === l.etapa ? ' selected' : '') + '>' + esc(e) + '</option>'; }).join('');
+  var opsP = '<option value="">Orgânico (sem parceiro)</option>' + S.d.parceiros.map(function (p) { return '<option value="' + esc(p.codigo) + '"' + (p.codigo === l.codigo_parceiro ? ' selected' : '') + '>' + esc(p.nome) + ' (' + esc(p.codigo) + ')</option>'; }).join('');
+  gaveta('<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">' + esc(l.nome) + '</h2><button class="btnp" onclick="fecharGaveta()">Fechar</button></div>' +
+    '<div class="mini">' + esc(l.id) + ' · entrou em ' + dataBR(l.data_hora) + ' · ' + esc(l.origem) + (l.utm_medium ? ' · ' + esc(l.utm_medium) : '') + '</div>' +
+    '<div class="card"><div>WhatsApp: <b>' + esc(l.whatsapp) + '</b>' + (num ? ' · <a target="_blank" rel="noopener" href="https://wa.me/' + num + '">abrir conversa</a>' : '') + '</div><div>E-mail: ' + esc(l.email || '-') + '</div><div>Empresa: ' + esc(l.empresa || '-') + '</div><div>Vende: ' + esc(l.vende_marketplace || '-') + ' · Canais: ' + esc(l.canais || '-') + '</div><div>Faturamento: ' + esc(l.faixa_faturamento || '-') + ' · Quer call: ' + (l.quer_call === 'SIM' ? 'sim' : 'não') + '</div><div>Precisa: ' + esc(l.necessidade || '-') + '</div><div class="mini" style="margin-top:6px">Consentimento: ' + esc(l.consentimento) + ' em ' + dataBR(l.consentimento_data) + ' (' + esc(l.consentimento_versao) + ')</div>' +
+    '<div class="mini">Nível: ' + esc(l.nivel) + (l.motivo_descarte ? ' · ' + esc(l.motivo_descarte) : '') + (l.data_qualificado ? ' · qualificado em ' + dataBR(l.data_qualificado) : '') + (l.data_fechamento ? ' · fechado em ' + dataBR(l.data_fechamento) : '') + '</div></div>' +
+    '<label>Parceiro</label><select id="gParc">' + opsP + '</select>' +
+    '<label>Etapa</label><select id="gEtapa">' + opsEt + '</select>' +
+    '<div class="grid2"><div><label>Data da call</label><input type="date" id="gCall" value="' + esc(l.data_call.slice(0, 10)) + '"></div><div><label>Valor da proposta (R$)</label><input id="gProp" value="' + esc(l.valor_proposta) + '"></div>' +
+    '<div><label>Valor do contrato (R$)</label><input id="gCont" value="' + esc(l.valor_contrato) + '"></div><div><label>Número de parcelas</label><input id="gParcN" value="' + esc(l.parcelas) + '"></div></div>' +
+    '<label>Observações</label><textarea id="gObs" rows="3">' + esc(l.observacoes) + '</textarea>' +
+    '<div id="gMsg" class="hidden"></div>' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" id="gSalvar">Salvar</button>' +
+    (l.nivel === 'Descartado' ? '<button class="btnp" id="gReativar">Desfazer descarte</button>' : '<select id="gDesc" style="width:auto"><option value="">Descartar por...</option><option>Telefone inválido</option><option>Lead duplicado</option><option>Cliente atual da DGM</option><option>Cadastro feito pelo próprio parceiro</option><option>Pediu para não ser contatado</option></select>') + '</div>' +
+    (l.data_fechamento ? '<div class="card"><b>Registrar parcela paga pelo cliente</b><div class="grid2"><div><label>Data</label><input type="date" id="gPData" value="' + new Date().toISOString().slice(0, 10) + '"></div><div><label>Valor recebido (R$)</label><input id="gPValor"></div></div><button class="btn peq" style="margin-top:10px" id="gPSalvar">Registrar parcela</button><div id="gPMsg" class="hidden"></div></div>' : ''));
+  $('gSalvar').onclick = function () {
+    var campos = { etapa: $('gEtapa').value, data_call: $('gCall').value, valor_proposta: $('gProp').value, valor_contrato: $('gCont').value, parcelas: $('gParcN').value, observacoes: $('gObs').value };
+    if ($('gParc').value !== l.codigo_parceiro) campos.codigo_parceiro = $('gParc').value;
+    if ($('gEtapa').value === 'Perdido' && confirm('Parar também as mensagens da sequência para este lead?')) campos.parou_mensagens = 'SIM';
+    api({ acao: 'c_lead_atualizar', id: l.id, campos: campos }).then(function (r) { if (!r.ok) return msg($('gMsg'), false, r.erro); msg($('gMsg'), true, 'Salvo.'); carregar(); setTimeout(fecharGaveta, 700); });
+  };
+  if ($('gDesc')) $('gDesc').onchange = function () { if (!this.value) return; api({ acao: 'c_lead_atualizar', id: l.id, campos: { descartar: this.value } }).then(function (r) { if (!r.ok) return msg($('gMsg'), false, r.erro); carregar(); fecharGaveta(); }); };
+  if ($('gReativar')) $('gReativar').onclick = function () { api({ acao: 'c_lead_atualizar', id: l.id, campos: { reativar: true } }).then(function () { carregar(); fecharGaveta(); }); };
+  if ($('gPSalvar')) $('gPSalvar').onclick = function () { api({ acao: 'c_parcela', lead_id: l.id, data: $('gPData').value, valor: $('gPValor').value }).then(function (r) { if (!r.ok) return msg($('gPMsg'), false, r.erro); msg($('gPMsg'), true, 'Parcela registrada. Comissão do parceiro: ' + brl(r.comissao) + '.'); carregar(); }); };
+}
+
+function abrirParceiro(codigo, aviso) {
+  var p = codigo ? S.d.parceiros.filter(function (x) { return x.codigo === codigo; })[0] : { nome: '', usuario: '', empresa: '', tipo: 'Agência', email: '', whatsapp: '', chave_pix: '', documento: '', status: 'Ativo', valor_lead: '', valor_qualificado: '', pct_comissao: '', teto_mes: '', observacoes: '' };
+  var tipos = ['Agência', 'Contador', 'Fornecedor', 'Seller', 'Influenciador', 'Outro', 'Teste'].map(function (t) { return '<option' + (t === p.tipo ? ' selected' : '') + '>' + t + '</option>'; }).join('');
+  var docs = ['', 'Nota fiscal (MEI)', 'Nota fiscal (empresa)', 'Pessoa física (a definir com a contabilidade)'].map(function (t) { return '<option' + (t === p.documento ? ' selected' : '') + '>' + t + '</option>'; }).join('');
+  var campo = function (id, rot, v, tipo) { return '<div><label for="' + id + '">' + rot + '</label><input id="' + id + '" value="' + esc(v) + '"' + (tipo ? ' inputmode="' + tipo + '"' : '') + '></div>'; };
+  var link = '';
+  if (codigo) { var base = CAPTURA || S.d.regras.url_captura || ''; link = base + (base.indexOf('?') >= 0 ? '&' : '?') + 'p=' + codigo + '&utm_source=parceiro&utm_medium=whatsapp&utm_campaign=indicacoes'; }
+  gaveta('<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">' + (codigo ? esc(p.nome) + ' · ' + esc(codigo) : 'Novo parceiro') + '</h2><button class="btnp" onclick="fecharGaveta()">Fechar</button></div>' +
+    '<div class="grid2">' + campo('pNome', 'Nome', p.nome) + campo('pUsuario', 'Usuário de acesso', p.usuario) + campo('pEmpresa', 'Empresa', p.empresa) +
+    '<div><label for="pTipo">Tipo</label><select id="pTipo">' + tipos + '</select></div>' + campo('pEmail', 'E-mail', p.email) + campo('pZap', 'WhatsApp', p.whatsapp, 'tel') +
+    campo('pPix', 'Chave Pix', p.chave_pix) + '<div><label for="pDoc">Documento</label><select id="pDoc">' + docs + '</select></div>' +
+    '<div><label for="pStatus">Situação</label><select id="pStatus"><option' + (p.status === 'Ativo' ? ' selected' : '') + '>Ativo</option><option' + (p.status === 'Pausado' ? ' selected' : '') + '>Pausado</option></select></div>' +
+    campo('pVL', 'Valor especial por lead (vazio = padrão)', p.valor_lead, 'decimal') + campo('pVQ', 'Valor especial por qualificado', p.valor_qualificado, 'decimal') +
+    campo('pPct', '% especial de comissão', p.pct_comissao, 'decimal') + campo('pTeto', 'Teto especial por mês', p.teto_mes, 'decimal') + '</div>' +
+    '<label for="pObs">Observações</label><textarea id="pObs" rows="2">' + esc(p.observacoes) + '</textarea>' +
+    '<div id="pMsg" class="hidden"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" id="pSalvar">Salvar</button>' + (codigo ? '<button class="btnp" id="pReset">Gerar senha nova</button>' : '') + '</div>' +
+    (codigo ? '<div class="card"><b>Link e QR code do parceiro</b><div class="msgzap">' + esc(link) + '</div><div id="qrP"></div><div class="mini" style="margin-top:6px">Senha inicial: ' + (p.trocar_senha === 'SIM' && p.senha_inicial ? '<b>' + esc(p.senha_inicial) + '</b> (o parceiro troca no primeiro acesso)' : 'já trocada pelo parceiro') + '</div></div>' : ''));
+  if (aviso) msg($('pMsg'), true, aviso);
+  if (codigo && link) { try { var q = qrcode(0, 'M'); q.addData(link.replace('utm_medium=whatsapp', 'utm_medium=qrcode') + '&o=qr'); q.make(); $('qrP').innerHTML = q.createImgTag(5, 6); } catch (e) {} }
+  $('pSalvar').onclick = function () {
+    var dados = { nome: $('pNome').value, usuario: $('pUsuario').value, empresa: $('pEmpresa').value, tipo: $('pTipo').value, email: $('pEmail').value, whatsapp: $('pZap').value, chave_pix: $('pPix').value,
+      documento: $('pDoc').value, status: $('pStatus').value, valor_lead: $('pVL').value, valor_qualificado: $('pVQ').value, pct_comissao: $('pPct').value, teto_mes: $('pTeto').value, observacoes: $('pObs').value };
+    if (codigo) dados.codigo = codigo;
+    api({ acao: 'c_parceiro_salvar', parceiro: dados }).then(function (r) {
+      if (!r.ok) return msg($('pMsg'), false, r.erro);
+      msg($('pMsg'), true, codigo ? 'Salvo.' : 'Parceiro ' + r.codigo + ' criado. Senha inicial: ' + r.senha_inicial + '.');
+      carregar().then(function () { if (!codigo) abrirParceiro(r.codigo, 'Parceiro ' + r.codigo + ' criado. Senha inicial: ' + r.senha_inicial + '. Envie ao parceiro o endereço do portal, o usuário e essa senha.'); });
+    });
+  };
+  if ($('pReset')) $('pReset').onclick = function () { if (!confirm('Gerar uma senha inicial nova para este parceiro?')) return; api({ acao: 'c_parceiro_senha', codigo: codigo }).then(function (r) { if (!r.ok) return msg($('pMsg'), false, r.erro); msg($('pMsg'), true, 'Senha inicial nova: ' + r.senha_inicial + '.'); carregar(); }); };
+}
+
+function abrirConteudo(linha) {
+  var c = linha ? S.d.conteudos.filter(function (x) { return String(x.linha) === String(linha); })[0] : { dia: '', titulo: '', texto: '', material: '', etapa: 'Nutrição' };
+  gaveta('<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">' + (linha ? 'Editar mensagem' : 'Nova mensagem') + '</h2><button class="btnp" onclick="fecharGaveta()">Fechar</button></div>' +
+    '<div class="grid2"><div><label>Dia da sequência</label><input id="kDia" inputmode="numeric" value="' + esc(c.dia) + '"></div><div><label>Etapa</label><select id="kEtapa">' + ['Novo', 'Nutrição', 'Parceiro'].map(function (e) { return '<option' + (e === c.etapa ? ' selected' : '') + '>' + e + '</option>'; }).join('') + '</select></div></div>' +
+    '<label>Título</label><input id="kTit" value="' + esc(c.titulo) + '"><label>Texto</label><textarea id="kTxt" rows="7">' + esc(c.texto) + '</textarea><label>Link do material (opcional)</label><input id="kMat" value="' + esc(c.material) + '">' +
+    '<div id="kMsg" class="hidden"></div><div style="display:flex;gap:8px;margin-top:12px"><button class="btn" id="kSalvar">Salvar</button>' + (linha ? '<button class="btn verm" id="kApagar">Apagar</button>' : '') + '</div>');
+  $('kSalvar').onclick = function () { api({ acao: 'c_conteudo_salvar', conteudo: { linha: linha || '', dia: $('kDia').value, etapa: $('kEtapa').value, titulo: $('kTit').value, texto: $('kTxt').value, material: $('kMat').value } }).then(function (r) { if (!r.ok) return msg($('kMsg'), false, r.erro); carregar(); fecharGaveta(); }); };
+  if ($('kApagar')) $('kApagar').onclick = function () { if (confirm('Apagar esta mensagem?')) api({ acao: 'c_conteudo_salvar', conteudo: { linha: linha, apagar: true } }).then(function () { carregar(); fecharGaveta(); }); };
+}
+
+function novoLeadZap() {
+  var opsP = '<option value="">Orgânico (sem parceiro)</option>' + S.d.parceiros.map(function (p) { return '<option value="' + esc(p.codigo) + '">' + esc(p.nome) + ' (' + esc(p.codigo) + ')</option>'; }).join('');
+  gaveta('<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Registrar lead do WhatsApp</h2><button class="btnp" onclick="fecharGaveta()">Fechar</button></div>' +
+    '<div class="ctx">Para quem chegou pelo botão de WhatsApp com a mensagem "Vim pela indicação PARC-...". Escolha o parceiro do código da mensagem.</div>' +
+    '<label>Parceiro</label><select id="nParc">' + opsP + '</select><div class="grid2"><div><label>Nome</label><input id="nNome"></div><div><label>WhatsApp</label><input id="nZap" inputmode="tel"></div><div><label>Empresa</label><input id="nEmp"></div><div><label>E-mail</label><input id="nEmail"></div></div>' +
+    '<label>Faixa de faturamento</label><select id="nFaixa"><option></option><option>Ainda não faturo</option><option>Até R$ 5 mil</option><option>R$ 5 mil a R$ 20 mil</option><option>R$ 20 mil a R$ 50 mil</option><option>R$ 50 mil a R$ 100 mil</option><option>Acima de R$ 100 mil</option></select>' +
+    '<label>O que precisa</label><textarea id="nNec" rows="3"></textarea><label style="display:flex;gap:8px;align-items:center;color:var(--text)"><input type="checkbox" id="nCall" style="width:auto"> Quer conversar (fundo de funil)</label>' +
+    '<div id="nMsg" class="hidden"></div><button class="btn" id="nSalvar" style="margin-top:12px">Registrar</button>');
+  $('nSalvar').onclick = function () {
+    api({ acao: 'c_lead_novo', lead: { codigo_parceiro: $('nParc').value, nome: $('nNome').value, whatsapp: $('nZap').value, empresa: $('nEmp').value, email: $('nEmail').value, faixa_faturamento: $('nFaixa').value, necessidade: $('nNec').value, quer_call: $('nCall').checked, origem: 'whatsapp' } })
+      .then(function (r) { if (!r.ok) return msg($('nMsg'), false, r.erro); msg($('nMsg'), true, 'Registrado como ' + r.nivel + (r.motivo ? ' (' + r.motivo + ')' : '') + '.'); carregar(); });
+  };
+}
+
+document.addEventListener('click', function (e) {
+  var t = e.target.closest('[data-abrir],[data-parc],[data-aprovar],[data-enviado],[data-parar],[data-pagar],[data-cont],[data-etapa]');
+  if (!t) return;
+  if (t.dataset.abrir) abrirLead(t.dataset.abrir);
+  else if (t.dataset.parc) abrirParceiro(t.dataset.parc);
+  else if (t.dataset.aprovar) { t.disabled = true; api({ acao: 'c_lead_atualizar', id: t.dataset.aprovar, campos: { aprovar: true } }).then(carregar); }
+  else if (t.dataset.enviado) { t.disabled = true; api({ acao: 'c_envio', id: t.dataset.enviado, dia: t.dataset.dia, titulo: t.dataset.titulo }).then(carregar); }
+  else if (t.dataset.parar) { if (confirm('Tirar este lead da sequência de mensagens?')) api({ acao: 'c_envio', id: t.dataset.parar, parar: true }).then(carregar); }
+  else if (t.dataset.pagar) {
+    var comp = prompt('Pagamento de ' + brl(t.dataset.valor) + ' para ' + t.dataset.nome + '. Cole o link do comprovante (opcional):', '');
+    if (comp === null) return;
+    api({ acao: 'c_marcar_pago', linha: t.dataset.pagar, comprovante: comp }).then(function (r) { if (!r.ok) alert(r.erro); carregar(); });
+  }
+  else if (t.dataset.cont) abrirConteudo(t.dataset.cont);
+  else if (t.dataset.etapa) { document.querySelector('#tabs button[data-t="funil"]').click(); $('fEtapa').value = t.dataset.etapa; desenharLeads(); }
+});
+document.addEventListener('change', function (e) {
+  var s = e.target.closest('[data-descartar]'); if (!s || !s.value) return;
+  api({ acao: 'c_lead_atualizar', id: s.dataset.descartar, campos: { descartar: s.value } }).then(carregar);
+});
+$('novoLead').onclick = novoLeadZap;
+$('novoParc').onclick = function () { abrirParceiro(''); };
+$('novoCont').onclick = function () { abrirConteudo(''); };
+$('fecharMes').onclick = function () {
+  var m = $('mesFech').value; if (!m) return;
+  if (!confirm('Gerar o fechamento de ' + mesBR(m) + '? Se já existir um fechamento aberto desse mês, ele é refeito.')) return;
+  api({ acao: 'c_fechar_mes', mes: m }).then(function (r) { if (!r.ok) return msg($('fechMsg'), false, r.erro); msg($('fechMsg'), true, 'Fechamento gerado: ' + r.extrato.length + ' parceiro(s). O resumo foi para o seu e-mail.'); carregar(); });
+};
+$('salvarRegras').onclick = function () {
+  var rg = {}; [].forEach.call(document.querySelectorAll('#regras [id^="r_"]'), function (i) { rg[i.id.slice(2)] = i.value; });
+  api({ acao: 'c_regras_salvar', regras: rg }).then(function (r) { msg($('rMsg'), r.ok, r.ok ? 'Configurações salvas.' : r.erro); carregar(); });
+};
+$('atualizar').onclick = carregar;
+$('sair').onclick = function () { sair(false); };
+$('tabs').onclick = function (e) {
+  var b = e.target.closest('button'); if (!b) return; S.tab = b.dataset.t;
+  [].forEach.call($('tabs').children, function (x) { x.classList.toggle('on', x === b); });
+  [].forEach.call(document.querySelectorAll('section[data-s]'), function (s) { s.classList.toggle('hidden', s.dataset.s !== S.tab); });
+  $('periodo').classList.toggle('hidden', S.tab !== 'geral');
+};
+$('periodo').onclick = function (e) {
+  var b = e.target.closest('button[data-p]'); if (!b) return;
+  [].forEach.call(document.querySelectorAll('#periodo button[data-p]'), function (x) { x.classList.toggle('on', x === b); });
+  $('perLivre').classList.toggle('hidden', b.dataset.p !== 'livre');
+  if (b.dataset.p !== 'livre') { S.per = { tipo: b.dataset.p }; carregar(); }
+};
+$('pAplicar').onclick = function () { if ($('pDe').value && $('pAte').value) { S.per = { tipo: 'livre', de: $('pDe').value, ate: $('pAte').value }; carregar(); } };
+
+var TOUR = [
+  ['geral', 'Visão geral', 'Leads, qualificados, fechados e o custo por lead do período, comparado ao tráfego pago. A barra mostra quanto do orçamento de R$ 500 já foi usado.'],
+  ['conferencia', 'Conferência', 'Os leads novos entram aqui. Aprove ou descarte com o motivo antes do fechamento do mês.'],
+  ['funil', 'Funil de leads', 'Toque em um lead para mudar a etapa. "Call feita" qualifica o lead; "Fechado" pede o valor do contrato e libera o registro das parcelas.'],
+  ['inbound', 'Inbound hoje', 'Quem está no dia de receber a próxima mensagem. Abra no WhatsApp Business, envie e marque como enviada.'],
+  ['parceiros', 'Parceiros', 'Cadastre os parceiros do piloto. Cada um recebe código, link, QR code e uma senha inicial.'],
+  ['fechamento', 'Fechamento do mês', 'O mês fecha sozinho no dia 1. Aqui você marca os pagamentos por Pix e registra as parcelas que geram comissão.'],
+  ['config', 'Configurações', 'Valores, tetos, prazos, WhatsApp da DGM, link da agenda e as chaves para abrir a captação e os avisos aos parceiros.']
+];
+var tourI = 0;
+function tourMostrar() {
+  var t = TOUR[tourI], b = document.querySelector('#tabs button[data-t="' + t[0] + '"]'); b.click();
+  [].forEach.call(document.querySelectorAll('.destaque'), function (x) { x.classList.remove('destaque'); }); b.classList.add('destaque');
+  $('tourT').textContent = t[1]; $('tourX').textContent = t[2]; $('tourN').textContent = (tourI + 1) + ' de ' + TOUR.length;
+  $('tourProx').textContent = tourI === TOUR.length - 1 ? 'Concluir' : 'Próximo';
+}
+function tourIniciar() { tourI = 0; $('tour').classList.remove('hidden'); tourMostrar(); }
+function tourFim() { $('tour').classList.add('hidden'); localStorage.setItem('dgm_c_tour', '1'); [].forEach.call(document.querySelectorAll('.destaque'), function (x) { x.classList.remove('destaque'); }); document.querySelector('#tabs button[data-t="geral"]').click(); }
+$('tourProx').onclick = function () { if (tourI < TOUR.length - 1) { tourI++; tourMostrar(); } else tourFim(); };
+$('tourPular').onclick = tourFim; $('verTour').onclick = tourIniciar;
+
+var promptInstalar = null;
+window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); promptInstalar = e; $('btnInstalar').classList.remove('hidden'); });
+$('btnInstalar').onclick = function () { if (promptInstalar) { promptInstalar.prompt(); promptInstalar = null; } };
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+
+if (S.token) iniciar(); else abrirLogin();
+</script>
+</body>
+</html>

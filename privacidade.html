@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b2448">
+<title>Política de privacidade · DGM Consultoria em Marketplaces</title>
+<link rel="icon" href="icon-192.png">
+<style>
+body{margin:0;background:#0b2448;color:#f3f6fb;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 40px}
+img{height:40px}
+h1{font-size:26px}
+h2{font-size:18px;color:#f0c94a;margin-top:26px}
+a{color:#f0c94a}
+.ctx{background:#16406f;border-left:4px solid #d4af37;border-radius:8px;padding:12px 14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<img src="logo.png" alt="DGM Consultoria em Marketplaces">
+<h1>Política de privacidade</h1>
+<div class="ctx">Esta página explica como a DGM Consultoria em Marketplaces usa os dados enviados pelo formulário de diagnóstico e pelas indicações de parceiros. Versão de 30/12/2026.</div>
+
+<h2>Quais dados coletamos</h2>
+<p>Nome, WhatsApp, e-mail, empresa, canais em que vende, faixa de faturamento e o que você quer resolver. Quando você chega pelo link de um parceiro, guardamos também o código desse parceiro e de onde o link foi compartilhado.</p>
+
+<h2>Para que usamos</h2>
+<p>Para entrar em contato sobre a mentoria, marcar a call de diagnóstico, enviar conteúdos sobre marketplaces e registrar a indicação do parceiro que apresentou você.</p>
+
+<h2>O que o parceiro vê</h2>
+<p>O parceiro que indicou você vê apenas o seu primeiro nome, a data da indicação e a etapa do atendimento. Telefone, e-mail, faturamento e conversas ficam só com a DGM.</p>
+
+<h2>Por quanto tempo guardamos</h2>
+<p>Enquanto houver atendimento ou relação comercial. Se o atendimento for encerrado sem contrato, os dados de contato são apagados em até 12 meses e ficam só números sem identificação.</p>
+
+<h2>Seus direitos</h2>
+<p>Você pode pedir a qualquer momento para não receber mais mensagens, ver os seus dados, corrigir ou apagar. Para parar as mensagens, responda PARAR no WhatsApp. Para os demais pedidos, fale com a DGM <span id="contato">pelo WhatsApp</span>.</p>
+
+<h2>Compartilhamento</h2>
+<p>A DGM não vende os seus dados. Eles ficam guardados em ferramentas do Google usadas pela DGM.</p>
+
+<p style="margin-top:30px"><a href="index.html">Voltar</a></p>
+</div>
+<script>
+fetch('https://script.google.com/macros/s/AKfycbxUjzBid13RlUipSQjLCLxAPFlhiowGz-ZummpuHcYZ0KdnOWniQ3xsS5LJRzD0Nc8_/exec?acao=config').then(function(r){return r.json()}).then(function(c){
+  if(c&&c.whatsapp){var a=document.createElement('a');a.href='https://wa.me/'+c.whatsapp+'?text='+encodeURIComponent('Olá! Tenho um pedido sobre os meus dados.');a.textContent='pelo WhatsApp';a.target='_blank';a.rel='noopener';var s=document.getElementById('contato');s.textContent='';s.appendChild(a);}
+}).catch(function(){});
+</script>
+</body>
+</html>

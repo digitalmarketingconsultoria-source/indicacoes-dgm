@@ -1,0 +1,17 @@
+{
+  "id": "parceiro",
+  "name": "Portal do parceiro DGM",
+  "short_name": "Parceiro DGM",
+  "description": "Acompanhe as suas indicações para a DGM Consultoria em Marketplaces e quanto tem para receber.",
+  "start_url": "parceiro.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b2448",
+  "theme_color": "#0b2448",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
